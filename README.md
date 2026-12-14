@@ -217,6 +217,9 @@ static/               # Static assets (CSS, images, favicon)
 themes/tabi/          # tabi theme (git submodule)
 scripts/
   generate-ogp.mjs      # OGP image generator
+  new-book.sh           # Create book data for the book component
+  new-magazine.sh       # Create magazine data for the magazine component
+  lib/common.sh         # Functions shared by new-book.sh and new-magazine.sh
   fonts/                # OGP fonts (gitignored - obtain separately, see Font Setup)
 config.toml           # Zola configuration
 CLAUDE.md             # Claude Code AI assistant configuration
