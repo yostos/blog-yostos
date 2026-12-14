@@ -145,6 +145,10 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
 書影は WebP ならそのまま、ほかの形式（PNG、JPEG、AVIF、HEIC など）は可逆圧縮の WebP に変換する。
 フォルダーがすでにあるときは、上書きするか確かめる。
 
+`new-magazine.sh` と共通の処理（入力の読み取り、楽天ブックスの検索、書影の変換など）は
+`scripts/lib/common.sh` にあり、両方のスクリプトが `source` する。
+確認のときに表示する商品名は、HTML の文字参照（`&amp;` など）を元の文字に戻してから出す。
+
 ## 雑誌（magazine コンポーネント）
 
 雑誌には ISBN がなく、書誌を無料で取得できるサービスもない（JAN で引ける JPRO の Web API は有償）。
