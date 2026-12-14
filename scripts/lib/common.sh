@@ -64,7 +64,7 @@ confirm_overwrite() {
   fi
 }
 
-# Kindle 版の ASIN を聞いて kindle_asin に入れる（空なら空のまま）
+# Kindle 版の ASIN を聞いて、呼び出し側の変数 kindle_asin に入れる（空なら空のまま）
 ask_kindle_asin() {
   while :; do
     ask kindle_asin "Kindle 版の ASIN（なければ空のまま Enter）: "
@@ -76,7 +76,7 @@ ask_kindle_asin() {
   done
 }
 
-# 表紙の URL かファイルのパスを聞いて cover_src に入れる
+# 表紙の URL かファイルのパスを聞いて、呼び出し側の変数 cover_src に入れる
 #   ask_cover_src <呼び名（書影・表紙）>
 ask_cover_src() {
   local word=$1
@@ -135,19 +135,23 @@ cover_to_webp() {
   esac
 }
 
-# HTML の文字参照（&amp; &#39; &#x27; など）を元の文字に戻す
+# HTML の文字参照（&amp; &#39; &#x27; など）を元の文字に戻す。
+# 1回の置換で戻すので、&#38;lt; は &lt; になる（< までは戻さない）。
+# Unicode の範囲外の数値はそのまま残し、戻した結果の制御文字は取り除く
 html_unescape() {
   perl -CSA -e '
     $_ = shift;
     my %e = (amp => "&", lt => "<", gt => ">", quot => "\"", apos => "'\''", nbsp => " ");
-    s/&#[xX]([0-9A-Fa-f]+);/chr(hex $1)/ge;
-    s/&#([0-9]+);/chr $1/ge;
-    s/&(amp|lt|gt|quot|apos|nbsp);/$e{$1}/g;
+    s{&(?:#([0-9]+)|#[xX]([0-9A-Fa-f]+)|(amp|lt|gt|quot|apos|nbsp));}{
+      my $n = defined $1 ? $1 : defined $2 ? hex $2 : undef;
+      defined $n ? ($n <= 0x10FFFF ? chr $n : $&) : $e{$3}
+    }ge;
+    s/[\p{Cc}\p{Cf}]//g;
     print' -- "$1"
 }
 
 # 楽天ブックスを ISBN か JAN で検索し、最初の商品を商品名と一緒に見せて確かめてから
-# rakuten_url に入れる（別の版や号のことがあるため）。違うときや見つからないときは
+# 呼び出し側の変数 rakuten_url に入れる（別の版や号のことがあるため）。違うときや見つからないときは
 # 入力を求め、空なら rakuten_url は空のまま（楽天のリンクを出さない）
 #   rakuten_lookup <ISBN-13 か JAN（数字13桁）>
 rakuten_lookup() {
