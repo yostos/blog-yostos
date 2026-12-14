@@ -9,11 +9,11 @@
 #
 # - 書名・著者・出版社は openBD（https://openbd.jp/）の値をそのまま入れる
 # - asin は ISBN-13 から ISBN-10 を計算する（979 で始まる ISBN は入力を求める）
-# - rakuten_url は楽天ブックスを ISBN で検索して、最初の商品の URL を使う。
-#   見つからなければ入力を求める
+# - rakuten_url は楽天ブックスを ISBN で検索し、最初の商品を書名と一緒に見せて確かめる。
+#   違うときや見つからないときは入力を求める（空なら楽天のリンクは出さない）
 # - 書影は https の URL かローカルファイル。WebP でなければ可逆圧縮の WebP に変換する
 #
-# 必要なコマンド: curl, jq, cwebp, avifdec（AVIF のとき）, sips（その他の形式のとき）
+# 必要なコマンド: curl, jq, cwebp, file, perl, avifdec（AVIF のとき）, sips（その他の形式のとき）
 #
 # 環境変数 BOOKS_DIR で出力先を変えられる（既定: content/books）
 
@@ -28,7 +28,7 @@ die() {
   exit 1
 }
 
-for cmd in curl jq cwebp; do
+for cmd in curl jq cwebp file perl; do
   command -v "$cmd" >/dev/null || die "$cmd が見つかりません"
 done
 
@@ -153,15 +153,28 @@ else
 fi
 
 # --- 楽天ブックス ---
+# 検索結果の最初の商品を、書名と一緒に見せて確かめてもらう（別の版や号のことがある）
 echo "楽天ブックスで商品を検索しています..."
-rb=$(curl -fsSL -A "$UA" "https://books.rakuten.co.jp/search?sitem=$digits" |
-  grep -oE 'books\.rakuten\.co\.jp/rb/[0-9]+/' | head -n 1 || true)
-if [[ -n $rb ]]; then
-  rakuten_url="https://$rb"
-else
+rakuten_url=""
+# 検索結果の商品画像のリンク <a href=".../rb/<番号>/..."><img ... alt="<書名>"> から、URL と書名を取る。
+# 楽天がマークアップを変えて取れなくなったときは、見つからなかったときと同じく入力を求める
+hit=$(curl -fsSL -A "$UA" "https://books.rakuten.co.jp/search?sitem=$digits" |
+  perl -0ne 'print "https://$1\t$2" if m{(books\.rakuten\.co\.jp/rb/[0-9]+/)[^"]*"><img [^>]*?alt="([^"]*)"}' || true)
+prompt="楽天ブックスで見つかりませんでした。商品の URL（なければ空のまま Enter）: "
+if [[ -n $hit ]]; then
+  echo "楽天ブックスで見つかりました: ${hit#*$'\t'}"
+  echo "  ${hit%%$'\t'*}"
+  ask ok "この商品でよいですか？ [Y/n]: "
+  if [[ $ok =~ ^[Nn] ]]; then
+    prompt="楽天ブックスの商品の URL（なければ空のまま Enter）: "
+  else
+    rakuten_url=${hit%%$'\t'*}
+  fi
+fi
+if [[ -z $rakuten_url ]]; then
   while :; do
-    ask rakuten_url "楽天ブックスで見つかりませんでした。商品の URL: "
-    [[ $rakuten_url =~ ^https://books\.rakuten\.co\.jp/rb/[0-9]+/?$ ]] && break
+    ask rakuten_url "$prompt"
+    [[ -z $rakuten_url || $rakuten_url =~ ^https://books\.rakuten\.co\.jp/rb/[0-9]+/?$ ]] && break
     echo "https://books.rakuten.co.jp/rb/<商品番号>/ の形で入力してください"
   done
 fi
@@ -211,7 +224,9 @@ mkdir -p "$dir"
   if [[ -n $kindle_asin ]]; then
     echo "kindle_asin = $(toml_str "$kindle_asin")"
   fi
-  echo "rakuten_url = $(toml_str "$rakuten_url")"
+  if [[ -n $rakuten_url ]]; then
+    echo "rakuten_url = $(toml_str "$rakuten_url")"
+  fi
 } >"$dir/book.toml"
 mv "$tmp/cover.webp" "$dir/cover.webp"
 

@@ -8,12 +8,12 @@
 #   bash scripts/new-magazine.sh
 #
 # - 雑誌には ISBN がなく、書誌を無料で取得できるサービスもないので、書誌はすべて入力する
-# - rakuten_url は楽天ブックスを JAN（13桁）で検索して、最初の商品の URL を使う。
-#   見つからなければ入力を求める（空なら楽天のリンクは出さない）
+# - rakuten_url は楽天ブックスを JAN（13桁）で検索し、最初の商品を誌名と一緒に見せて確かめる。
+#   違うときや見つからないときは入力を求める（空なら楽天のリンクは出さない）
 # - JAN は雑誌の13桁（491 で始まる）。価格を表す5桁のアドオンは含めない
 # - 表紙は https の URL かローカルファイル。WebP でなければ可逆圧縮の WebP に変換する
 #
-# 必要なコマンド: curl, jq, cwebp, avifdec（AVIF のとき）, sips（その他の形式のとき）
+# 必要なコマンド: curl, jq, cwebp, file, perl, avifdec（AVIF のとき）, sips（その他の形式のとき）
 #
 # 環境変数 MAGAZINES_DIR で出力先を変えられる（既定: content/magazines）
 
@@ -28,7 +28,7 @@ die() {
   exit 1
 }
 
-for cmd in curl jq cwebp; do
+for cmd in curl jq cwebp file perl; do
   command -v "$cmd" >/dev/null || die "$cmd が見つかりません"
 done
 
@@ -141,15 +141,27 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # --- 楽天ブックス ---
-# 価格のアドオンを付けた18桁で検索すると別の号が出るので、13桁で検索する
+# 検索結果の最初の商品を、誌名と一緒に見せて確かめてもらう（別の版や号のことがある）
 echo "楽天ブックスで商品を検索しています..."
-rb=$(curl -fsSL -A "$UA" "https://books.rakuten.co.jp/search?sitem=$jan" |
-  grep -oE 'books\.rakuten\.co\.jp/rb/[0-9]+/' | head -n 1 || true)
-if [[ -n $rb ]]; then
-  rakuten_url="https://$rb"
-else
+rakuten_url=""
+# 検索結果の商品画像のリンク <a href=".../rb/<番号>/..."><img ... alt="<書名>"> から、URL と書名を取る。
+# 楽天がマークアップを変えて取れなくなったときは、見つからなかったときと同じく入力を求める
+hit=$(curl -fsSL -A "$UA" "https://books.rakuten.co.jp/search?sitem=$jan" |
+  perl -0ne 'print "https://$1\t$2" if m{(books\.rakuten\.co\.jp/rb/[0-9]+/)[^"]*"><img [^>]*?alt="([^"]*)"}' || true)
+prompt="楽天ブックスで見つかりませんでした。商品の URL（なければ空のまま Enter）: "
+if [[ -n $hit ]]; then
+  echo "楽天ブックスで見つかりました: ${hit#*$'\t'}"
+  echo "  ${hit%%$'\t'*}"
+  ask ok "この商品でよいですか？ [Y/n]: "
+  if [[ $ok =~ ^[Nn] ]]; then
+    prompt="楽天ブックスの商品の URL（なければ空のまま Enter）: "
+  else
+    rakuten_url=${hit%%$'\t'*}
+  fi
+fi
+if [[ -z $rakuten_url ]]; then
   while :; do
-    ask rakuten_url "楽天ブックスで見つかりませんでした。商品の URL（なければ空のまま Enter）: "
+    ask rakuten_url "$prompt"
     [[ -z $rakuten_url || $rakuten_url =~ ^https://books\.rakuten\.co\.jp/rb/[0-9]+/?$ ]] && break
     echo "https://books.rakuten.co.jp/rb/<商品番号>/ の形で入力してください"
   done

@@ -54,10 +54,10 @@ Zola 0.23.6 のテスト用サイトで、次のことを確かめた。
 | `title` | 書名 | 表示 | Yes |
 | `author` | 著者 | 表示 | Yes |
 | `publisher` | 出版社 | 表示 | Yes |
-| `cover_url` | 書影。同じフォルダーのファイル名か、外部の画像の URL。省略時は `cover.webp` | 表示 | No |
+| `cover_url` | 書影。同じフォルダーのファイル名か `https://` の URL。省略時は `cover.webp` | 表示 | No |
 | `asin` | Amazon の ASIN。紙の本は ISBN-10 と同じ | Amazon リンク | Yes |
 | `kindle_asin` | Kindle 版の ASIN。Kindle 版がない本では書かない | Kindle リンク | No |
-| `rakuten_url` | 楽天ブックスの商品 URL | 楽天リンク | Yes |
+| `rakuten_url` | 楽天ブックスの商品 URL。ないときは楽天のリンクを出さない | 楽天リンク | No |
 
 ```toml,name=content/books/978-4814400706/book.toml
 isbn13 = "978-4814400706"
@@ -97,17 +97,20 @@ rakuten_id = "1300574f.7d238558.13005750.4bcd8088"
 
 | リンク | URL |
 |---|---|
-| Amazon | `https://www.amazon.co.jp/exec/obidos/asin/{asin}/{amazon_tag}/` |
+| Amazon | `https://www.amazon.co.jp/dp/{asin}?tag={amazon_tag}` |
 | 楽天ブックス | `https://hb.afl.rakuten.co.jp/hgc/{rakuten_id}/?pc={rakuten_url を URL エンコードしたもの}` |
-| Kindle | `https://www.amazon.co.jp/exec/obidos/asin/{kindle_asin}/{amazon_tag}/` |
+| Kindle | `https://www.amazon.co.jp/dp/{kindle_asin}?tag={amazon_tag}` |
 
-Amazon と楽天ブックスの形式は、既存記事に貼ったヨメレバのリンク（`content/blog/2024/11/awk/index.md` など）に合わせた。
+Amazon は、いま Amazon アソシエイトが案内している `/dp/{ASIN}?tag=` の形式にした。
+楽天ブックスの形式は、既存記事に貼ったヨメレバのリンク（`content/blog/2024/11/awk/index.md` など）に合わせた。
 ヨメレバの Kindle リンクは書名で Kindle ストアを検索する URL だが、書名の表記によっては目当ての版に当たらないため、
 Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がない本には Kindle のリンクを出さない。
 
 ## コンポーネント
 
 `templates/components/book.html` と、`static/custom.css` の book コンポーネントの節で作る。
+カードの HTML は雑誌（magazine コンポーネント）と共通で、`templates/partials/shop_card.html` にある。
+`book.html` はデータを読み、著者・出版社の行と書影の呼び名（「書影」）を決めて、この部品を `include` する。
 
 - 書影の左に、書名・著者・出版社と、ボタン（Amazon、Kindle、楽天ブックス、図書館）を並べる。
   書名のリンク先は Amazon
@@ -115,7 +118,7 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
   フォルダーの元ファイルは公開されないため、公開されるのはこの縮小版だけである
 - `resize_image` は AVIF を読めない（Zola 0.23.6 で確認）。書影は WebP・PNG・JPEG で置く
 - `cover_url` はファイル名だけを書き、コンポーネントが `books/<ISBN>/` を前に付ける。
-  `http` で始まる値は外部の画像として、縮小せずにそのまま使う
+  `https://` で始まる値は外部の画像として、縮小せずにそのまま使う
 - アフィリエイトのリンクには `rel="sponsored noopener"` を付け、新しいタブで開く
 - カードの右上に「広告」と表示し、アフィリエイトのリンクを含むことを示す
 - 「図書館」のボタンは、全国の図書館の蔵書を横断検索するカーリルへのリンクにする。
@@ -137,7 +140,7 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
 | `cover_url` | `cover.webp` |
 | `asin` | ISBN-13 から計算した ISBN-10。979 で始まる ISBN では入力を求める |
 | `kindle_asin` | 入力した値。空なら書かない |
-| `rakuten_url` | 楽天ブックスを ISBN で検索した最初の商品の URL。見つからなければ入力を求める |
+| `rakuten_url` | ISBN で楽天ブックスを検索した最初の商品。書名を見せて確かめ、違えば入力を求める |
 
 書影は WebP ならそのまま、ほかの形式（PNG、JPEG、AVIF、HEIC など）は可逆圧縮の WebP に変換する。
 フォルダーがすでにあるときは、上書きするか確かめる。
@@ -157,13 +160,16 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
 
 - データは `content/magazines/<JAN>/` に `magazine.toml` と `cover.webp` を置く。`_index.md` は `render = false`
 - JAN は号ごとの13桁（491 で始まる）。価格を表す5桁のアドオンは含めない
-- 表示は book と同じ CSS（`.book`）を使う。著者の行はなく、ボタンは Amazon・Kindle・楽天ブックス。
+- 表示は book と同じ部品（`templates/partials/shop_card.html`）と CSS（`.book`）を使う。
+  著者の行はなく、ボタンは Amazon・Kindle・楽天ブックス。
   図書館（カーリル）は ISBN で引くため出さない
 - 楽天ブックスは雑誌も扱い、書籍と同じ検索ページを JAN（13桁）で引ける。
   価格のアドオンを付けた18桁で検索すると別の号が出るため、13桁で検索する
-- `bash scripts/new-magazine.sh` で、JAN、雑誌名（何月号まで含める）、ASIN、Kindle 版の ASIN（なければ空）、
+- `bash scripts/new-magazine.sh` で、JAN、雑誌名（何月号まで含める）、ASIN、
+  Kindle 版の ASIN（なければ空）、
   出版社、表紙の URL かファイルのパスを順に聞いて作る。表紙の変換は `new-book.sh` と同じ。
-  `rakuten_url` は JAN で楽天ブックスを検索して入れ、見つからなければ入力を求める（空なら書かない）
+  `rakuten_url` は JAN で楽天ブックスを検索し、見つけた商品を誌名と一緒に見せて確かめる。
+  違うときや見つからないときは入力を求める（空なら書かない）
 
 | 属性 | 内容 | 必須 |
 |---|---|---|
