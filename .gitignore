@@ -73,6 +73,8 @@ tags
 ### Zola ###
 # Build output
 public/
+# Images resized by resize_image (regenerated on every build)
+static/processed_images/
 
 ### Node.js (for textlint) ###
 node_modules/

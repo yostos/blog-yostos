@@ -37,6 +37,8 @@ npm run lint                     # textlint (content/**/*.md)
 npm run lint:fix                 # textlint auto-fix
 bash scripts/indexnow.sh <url>   # Notify IndexNow of a new article URL
 bash scripts/generate-cover.sh   # Generate article cover image (used by article-cover skill)
+bash scripts/new-book.sh         # Create book data (content/books/<ISBN>/) for the book component
+bash scripts/new-magazine.sh     # Create magazine data (content/magazines/<JAN>/) for the magazine component
 python scripts/convert-images.py # One-off migration: rewrite ![](  ) to {{< image />}}
 ```
 

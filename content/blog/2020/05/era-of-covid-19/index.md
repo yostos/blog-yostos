@@ -178,7 +178,11 @@ _キッチンペーパーで作るマスク_
 [コロナの時代の僕ら](https://amzn.to/35ETA0y)
 』という本を見つけました。
 
- <div class="booklink-box" style="text-align:left;padding-bottom:20px;font-size:small;zoom: 1;overflow: hidden;"><div class="booklink-image" style="float:left;margin:0 15px 10px 0;"><a href="https://hb.afl.rakuten.co.jp/hgc/1300574f.7d238558.13005750.4bcd8088/yomereba_main_202607160949469749?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F16291909%2F%3Fscid%3Daf_ich_link_urltxt%26m%3Dhttp%3A%2F%2Fm.rakuten.co.jp%2Fev%2Fbook%2F" target="_blank" ><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9457/9784152099457.jpg?_ex=64x64" style="border: none;" /></a></div><div class="booklink-info" style="line-height:120%;zoom: 1;overflow: hidden;"><div class="booklink-name" style="margin-bottom:10px;line-height:120%"><a href="https://hb.afl.rakuten.co.jp/hgc/1300574f.7d238558.13005750.4bcd8088/yomereba_main_202607160949469749?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F16291909%2F%3Fscid%3Daf_ich_link_urltxt%26m%3Dhttp%3A%2F%2Fm.rakuten.co.jp%2Fev%2Fbook%2F" target="_blank" >コロナの時代の僕ら</a><div class="booklink-powered-date" style="font-size:8pt;margin-top:5px;font-family:verdana;line-height:120%">posted with <a href="https://yomereba.com" rel="nofollow" target="_blank">ヨメレバ</a></div></div><div class="booklink-detail" style="margin-bottom:5px;">パオロ・ジョルダーノ/飯田　亮介 早川書房 2020年04月24日頃    </div><div class="booklink-link2" style="margin-top:10px;"><div class="shoplinkrakuten" style="display:inline;margin-right:5px"><a href="https://hb.afl.rakuten.co.jp/hgc/1300574f.7d238558.13005750.4bcd8088/yomereba_main_202607160949469749?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F16291909%2F%3Fscid%3Daf_ich_link_urltxt%26m%3Dhttp%3A%2F%2Fm.rakuten.co.jp%2Fev%2Fbook%2F" target="_blank" >楽天ブックス</a></div><div class="shoplinkamazon" style="display:inline;margin-right:5px"><a href="https://www.amazon.co.jp/exec/obidos/asin/4152099453/yostosweb-22/" target="_blank" >Amazon</a></div><div class="shoplinkkindle" style="display:inline;margin-right:5px"><a href="https://www.amazon.co.jp/gp/search?keywords=%E3%82%B3%E3%83%AD%E3%83%8A%E3%81%AE%E6%99%82%E4%BB%A3%E3%81%AE%E5%83%95%E3%82%89&__mk_ja_JP=%83J%83%5E%83J%83i&url=node%3D2275256051&tag=yostosweb-22" target="_blank" >Kindle</a></div>                                           </div></div><div class="booklink-footer" style="clear: left"></div></div>
+<!-- textlint-disable -->
+
+{{< book isbn="978-4152099457" />}}
+
+<!-- textlint-enable -->
 
 素粒子物理学を専攻したイタリアの小説家パオロ・ジョルダーノが2月末から3月初旬に
 書き下ろした、新型コロナ感染症をめぐるエッセイです。
