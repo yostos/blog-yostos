@@ -122,6 +122,39 @@ fetching or build step is needed.
 <!-- textlint-enable -->
 ```
 
+## Book Card
+
+Display a book with its cover, affiliate links to Amazon, Kindle and
+Rakuten Books, and a library search link (Calil) using the `book` component
+(`templates/components/book.html`).
+Book data lives in `content/books/<ISBN-13>/` (`book.toml` and the cover image),
+which is not published on its own. Create it with `bash scripts/new-book.sh`,
+which asks for the ISBN-13, the Kindle ASIN and the cover image.
+See `docs/book-component-spec.md`.
+
+```markdown
+<!-- textlint-disable -->
+
+{{< book isbn="978-4822247577" />}}
+
+<!-- textlint-enable -->
+```
+
+Magazines have no ISBN. Use the `magazine` component with the issue's 13-digit
+JAN code instead; it shows Amazon, Kindle and Rakuten Books links (no library
+link). Create the data in
+`content/magazines/<JAN>/` with `bash scripts/new-magazine.sh`, which asks for
+the JAN, the title (with the issue), the ASIN, the Kindle ASIN, the publisher
+and the cover image.
+
+```markdown
+<!-- textlint-disable -->
+
+{{< magazine jan="4912088370172" />}}
+
+<!-- textlint-enable -->
+```
+
 ## OGP Image Generation
 
 Each article has an auto-generated OGP image (`ogp.webp`) for social media sharing.

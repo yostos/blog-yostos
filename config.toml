@@ -100,6 +100,11 @@ iine = true
 enable = true
 domain = "codedchords.dev"
 
+# book コンポーネントが作るアフィリエイトリンクの ID（docs/book-component-spec.md）
+[extra.affiliate]
+amazon_tag = "yostosweb-22"
+rakuten_id = "1300574f.7d238558.13005750.4bcd8088"
+
 [link_checker]
 # 外部リンクチェックから除外するURLプレフィックス
 skip_prefixes = [
