@@ -156,7 +156,9 @@ fi
 # 検索結果の最初の商品を、書名と一緒に見せて確かめてもらう（別の版や号のことがある）
 echo "楽天ブックスで商品を検索しています..."
 rakuten_url=""
-hit=$(curl -fsSL -A "$UA" "https://books.rakuten.co.jp/search?sitem=$$digits" |
+# 検索結果の商品画像のリンク <a href=".../rb/<番号>/..."><img ... alt="<書名>"> から、URL と書名を取る。
+# 楽天がマークアップを変えて取れなくなったときは、見つからなかったときと同じく入力を求める
+hit=$(curl -fsSL -A "$UA" "https://books.rakuten.co.jp/search?sitem=$digits" |
   perl -0ne 'print "https://$1\t$2" if m{(books\.rakuten\.co\.jp/rb/[0-9]+/)[^"]*"><img [^>]*?alt="([^"]*)"}' || true)
 prompt="楽天ブックスで見つかりませんでした。商品の URL（なければ空のまま Enter）: "
 if [[ -n $hit ]]; then
