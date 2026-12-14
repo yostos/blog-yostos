@@ -12,6 +12,7 @@
     links to Amazon, Kindle and Rakuten Books. Magazines have no ISBN,
     so there is no library (Calil) link. Uses the same styles as the
     book component (.book in static/custom.css).
+    The card markup is shared: templates/partials/shop_card.html
     Design: docs/book-component-spec.md
 
     Usage:
@@ -25,7 +26,7 @@
 
     Data (content/magazines/<jan>/magazine.toml):
       jan, title, publisher, asin - required
-      cover_url   - cover file in the same folder, or a remote URL
+      cover_url   - cover file in the same folder, or an https:// URL
                     (default: cover.webp). Local files must be a format
                     resize_image can read (WebP, PNG, JPEG); AVIF is not
       kindle_asin - Kindle edition ASIN. No Kindle link without it
@@ -38,38 +39,8 @@
 {#- Emit no blank lines: the output is parsed as Markdown, and indented
     lines after a blank line inside an HTML block become a code block. -#}
 {%- set dir = "magazines/" ~ jan ~ "/" %}
-{%- set m = load_data(path="content/" ~ dir ~ "magazine.toml") %}
-{%- set tag = config.extra.affiliate.amazon_tag %}
-{%- set amazon_url = "https://www.amazon.co.jp/exec/obidos/asin/" ~ m.asin ~ "/" ~ tag ~ "/" %}
-{%- set cover = "cover.webp" %}
-{%- if m.cover_url is defined %}
-  {%- set cover = m.cover_url %}
-{%- endif %}
-{%- if cover is starting_with(pat="http") %}
-  {%- set cover_src = cover %}
-  {%- set cover_w = 0 %}
-{%- else %}
-  {#- Twice the displayed width (96px) for high-density screens -#}
-  {%- set img = resize_image(path=dir ~ cover, width=192, op="fit_width", format="webp", quality=82) %}
-  {%- set cover_src = img.url %}
-  {%- set cover_w = img.width %}
-  {%- set cover_h = img.height %}
-{%- endif %}
-<div class="book">
-<span class="book-ad">広告</span>
-<div class="book-cover"><img src="{{ cover_src }}" alt="『{{ m.title | escape }}』の表紙"{% if cover_w %} width="{{ cover_w }}" height="{{ cover_h }}"{% endif %} loading="lazy" /></div>
-<div class="book-body">
-<p class="book-title"><a href="{{ amazon_url }}" target="_blank" rel="sponsored noopener">{{ m.title | escape }}</a></p>
-<p class="book-meta">{{ m.publisher | escape }}</p>
-</div>
-<p class="book-shops">
-<a class="book-shop no-hover-padding" data-shop="amazon" href="{{ amazon_url }}" target="_blank" rel="sponsored noopener">Amazon</a>
-{%- if m.kindle_asin is defined %}
-<a class="book-shop no-hover-padding" data-shop="kindle" href="https://www.amazon.co.jp/exec/obidos/asin/{{ m.kindle_asin }}/{{ tag }}/" target="_blank" rel="sponsored noopener">Kindle</a>
-{%- endif %}
-{%- if m.rakuten_url is defined %}
-<a class="book-shop no-hover-padding" data-shop="rakuten" href="https://hb.afl.rakuten.co.jp/hgc/{{ config.extra.affiliate.rakuten_id }}/?pc={{ m.rakuten_url | urlencode_strict }}" target="_blank" rel="sponsored noopener">楽天ブックス</a>
-{%- endif %}
-</p>
-</div>
+{%- set d = load_data(path="content/" ~ dir ~ "magazine.toml") %}
+{%- set cover_word = "表紙" %}
+{%- set meta = [d.publisher] %}
+{%- include "partials/shop_card.html" %}
 {% endcomponent magazine %}
