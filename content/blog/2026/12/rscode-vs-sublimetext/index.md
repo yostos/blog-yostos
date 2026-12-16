@@ -42,7 +42,13 @@ RSCodeは、VS CodeをRustで作り直したエディタです（[公式サイ�
 
 開発者は、個人のArtur Rokさんで、Microsoftとは無関係です。以前の名前は「VSRustium」で、リリース履歴は短く、新しいプロジェクトです。無料のオープンソース（Apache-2.0）で、macOS、Linux、Windowsに対応しています。
 
-入手先は、公式サイトかGitHubのリリースページです。`rscode.dev` と `rscode.org` は、無関係のサイトなので、ファイルをダウンロードしないでください。
+<!-- textlint-disable -->
+
+{% <admonition type="warning"> %}
+入手先は、[公式サイト](https://rscode.app/)か[GitHubのリリースページ](https://github.com/rokartur/rscode/releases)です。類似の名前で `rscode.dev` と `rscode.org` がありますが、無関係のサイトです。ファイルをダウンロードしないよう注意してください。
+{% </admonition> %}
+
+<!-- textlint-enable -->
 
 ## テスト内容
 
