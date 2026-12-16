@@ -1,5 +1,5 @@
 +++
-title = "RSCode vs Sublime Text"
+title = "Rust製VS Code互換エディタ「RSCode」は速いのか？Sublime Textとの比較"
 description = "2 GB、2,000万行のログを使い、RSCodeとSublime Textの表示・保存時間とメモリ使用量をMacで比較しました。"
 date = 2026-12-16T12:25:00+09:00
 
