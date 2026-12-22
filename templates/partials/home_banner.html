@@ -1,7 +1,9 @@
 {%- set header = section?.extra?.header-%}
 <div id="banner-container-home">
     <div id="home-banner-text">
-        <h1 id="home-banner-header">{{ header.title }}</h1>
+        {#- 点字のロゴは見出しにせず、サイト名を画面に表示しない h1 として置く -#}
+        <h1 class="visually-hidden">{{ config.title }}</h1>
+        <div id="home-banner-header">{{ header.title }}</div>
         <section id="banner-home-subtitle">
             {{ section.content | safe }}
         </section>
@@ -11,11 +13,11 @@
             {# Conversion no longer supported in favour of proper path. #}
             {{ throw(message="ERROR: The image path for the header should not contain '$BASE_URL'. Please remove it and use the proper image path.") }}
         {%- else -%}
-            {%- set image_path = get_url(path=header.img, trailing_slash=false) | safe -%}
+            {%- set image_path = get_url(path=header.img, trailing_slash=false, cachebust=true) | safe -%}
         {%- endif -%}
         <div id="image-container-home">
             {%- if header?.img_dark -%}
-                {%- set dark_image_path = get_url(path=header.img_dark, trailing_slash=false) | safe -%}
+                {%- set dark_image_path = get_url(path=header.img_dark, trailing_slash=false, cachebust=true) | safe -%}
                 <img class="img-light" alt="{{ header.img_alt | default(value="the owner") }}" id="banner-home-img" src="{{ image_path }}" />
                 <img class="img-dark" alt="{{ header.img_alt | default(value="the owner") }}" id="banner-home-img" src="{{ dark_image_path }}" />
             {%- else -%}

@@ -1,7 +1,7 @@
-{#- トップページの Featured Articles。content/_index.md の extra.featured_articles に並べた記事を、カバー画像付きのカードで順に表示する -#}
+{#- トップページの Featured Posts。content/_index.md の extra.featured_articles に並べた記事を、カバー画像付きのカードで順に表示する -#}
 {%- if section?.extra?.featured_articles -%}
 <section id="featured-articles" aria-labelledby="featured-articles-title">
-    <h2 id="featured-articles-title">Featured Articles</h2>
+    <h2 id="featured-articles-title">Featured Posts</h2>
     <ul>
         {%- for article_path in section.extra.featured_articles %}
             {%- set article = get_page(path=article_path) %}

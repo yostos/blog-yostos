@@ -1,14 +1,16 @@
 # Copied from themes/tabi/i18n/en.toml.
 # default_language is "ja" so Zola uses the Japanese reading-time rate,
-# but the theme UI (menu, labels, dates) stays in English.
+# but the theme UI (menu, labels) stays in English.
 # tabi loads this file instead of its own i18n/ja.toml (full replacement, not a merge).
-# Re-copy from en.toml when tabi updates its strings.
+# Re-copy from en.toml when tabi updates its strings, but keep date_locale = "ja_JP":
+# it is also output as og:locale, which must match the language of the articles.
+# Dates are not affected while config.toml uses numeric formats (y-MM-dd).
 
 # NOTE: The labels for GitHub-style alerts are defined in sass/parts/_admonitions.scss.
 # Please keep both in sync when adding or updating a language.
 
 language_name = "English"  # Shown in language picker for multi-language sites.
-date_locale = "en_GB"
+date_locale = "ja_JP"
 full_stop = "."  # Used at the end of a sentence.
 
 # Menu items.

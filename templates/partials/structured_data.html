@@ -1,0 +1,64 @@
+{#- 構造化データ（JSON-LD）。templates/tabi/extend_head.html から読み込む。
+トップページ: WebSite と Person。/blog/ の記事: BlogPosting。それ以外のページには何も出さない。
+値は config.toml と記事の frontmatter から取る。canonical_url は header.html で設定される。 -#}
+{%- set is_home = section and section.relative_path is starting_with(pat="_index.") -%}
+{%- set is_post = page?.relative_path and page.relative_path is starting_with(pat="blog/") -%}
+{%- if is_home or is_post -%}
+    {%- set site_url = config.extra.base_canonical_url ~ "/" -%}
+    {%- set person_json %}{
+      "@type": "Person",
+      "@id": {{ (site_url ~ "#person") | json_encode | safe }},
+      "name": {{ config.author | json_encode | safe }},
+      "url": {{ (site_url ~ "about/") | json_encode | safe }},
+      "sameAs": [
+        {%- for social in config.extra.socials %}
+        {{ social.url | json_encode | safe }},
+        {%- endfor %}
+        {{ hatena_profile_url | json_encode | safe }}
+      ]
+    }{% endset -%}
+    {%- if is_home -%}
+        {%- set json_ld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ (site_url ~ "#website") | json_encode | safe }},
+      "name": {{ config.title | json_encode | safe }},
+      "url": {{ site_url | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "inLanguage": {{ lang | json_encode | safe }},
+      "publisher": { "@id": {{ (site_url ~ "#person") | json_encode | safe }} }
+    },
+    {{ person_json | safe }}
+  ]
+}{% endset -%}
+    {%- else -%}
+        {%- set post_url = canonical_url or current_url -%}
+        {#- 時刻のない日付は日本時間の 0 時として出す（タイムゾーンがないと検索エンジンの側で補われるため） -#}
+        {%- set published = page.date if page.date is containing(pat="T") else page.date ~ "T00:00:00+09:00" -%}
+        {%- set post_dir = (page.relative_path | split(pat="/"))[:-1] | join(sep="/") -%}
+        {%- set json_ld %}{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {{ post_url | json_encode | safe }},
+  "url": {{ post_url | json_encode | safe }},
+  "headline": {{ page.title | json_encode | safe }},
+  {%- if page.description %}
+  "description": {{ page.description | trim | json_encode | safe }},
+  {%- endif %}
+  "datePublished": {{ published | json_encode | safe }},
+  {%- if page.updated %}
+  {%- set modified = page.updated if page.updated is containing(pat="T") else page.updated ~ "T00:00:00+09:00" %}
+  "dateModified": {{ modified | json_encode | safe }},
+  {%- endif %}
+  {%- if page?.extra?.social_media_card %}
+  "image": {{ get_url(path=post_dir ~ "/" ~ page.extra.social_media_card, cachebust=true) | json_encode | safe }},
+  {%- endif %}
+  "inLanguage": {{ lang | json_encode | safe }},
+  "author": {{ person_json | safe }}
+}{% endset -%}
+    {%- endif -%}
+    {#- "<" を置き換え、本文中の "</script>" などで要素が途中で閉じないようにする #}
+<script type="application/ld+json">{{ json_ld | replace(from="<", to="\\u003c") | safe }}</script>
+{%- endif -%}
