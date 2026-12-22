@@ -127,5 +127,5 @@ Claude Codeに許すツールは、WebSearchとWebFetchだけです。ファイ�
 ## 関連記事
 
 - [3年落ちのRaspberry Pi 4は家庭内サーバーとして使い物になるか](@/blog/2026/11/raspberry-pi/index.md)
-- [Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン](@/blog/2026/12/emacs-pi/index.md)
-- [ラズパイで自宅にADS-B受信局を作った](@/blog/2026/12/ads-b/index.md)
+- [Raspberry Pi 4でポータブルEmacs専用機を作る｜EXWMとHHKB](@/blog/2026/12/emacs-pi/index.md)
+- [Raspberry PiでADS-B受信局を自作｜受信距離と網入りガラスの影響](@/blog/2026/12/ads-b/index.md)

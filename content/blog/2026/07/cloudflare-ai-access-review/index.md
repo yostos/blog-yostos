@@ -2,6 +2,7 @@
 title = "CloudflareのAI対策見直しとAIエージェント対応度診断"
 description = "2026年2月に整えたCloudflareのAIボット対策を4か月ぶりに見直しました。検索とAI学習を兼ねる「混在クローラー」を9月15日からブロック対象に含めるという仕様変更や、Agent Readinessスキャンで受けた10個の指摘を、個人ブログの視点で整理します。"
 date = 2026-07-08
+updated = 2026-12-23
 [taxonomies]
 tags = ["Tech", "Cloud"]
 [extra]
@@ -25,6 +26,20 @@ tldr = """
 <!-- toc -->
 
 </details>
+
+<!-- textlint-disable -->
+
+{% <admonition type="note" title="2026年12月23日追記"> %}
+この記事は2026年7月時点の設定です。現在は次の点が異なります。
+
+- AI Labyrinthは2026年12月にオフにした
+- AIボットのポリシーはTrainingを「Disallow」に設定し、Bot Preference Syncを有効にしている。robots.txtで拒否を伝えたうえで、学習用クローラーをエッジでも遮断する組み合わせである
+- クローラーごとの個別ブロックは使わず、種類ごとのポリシーに任せている
+
+現在の設定は[Cloudflareの機能をまとめた記事](@/blog/2026/02/cloudflare-benefits/index.md)で紹介しています。
+{% </admonition> %}
+
+<!-- textlint-enable -->
 
 2026年2月、[Cloudflareへ移転した際の記事](@/blog/2026/02/cloudflare-benefits/index.md)で、AI学習クローラー対策としてContent Signals Policy、Block AI bots、AI Labyrinthという3層構成を紹介しました。あれから4か月、AIによるアクセスの重要性はさらに増しています。改めてこのブログのCloudflare設定を見直すとともに、Cloudflareが新しく公開したAgent Readinessスキャナーで「AIエージェントへの対応度」を診断してみました。
 

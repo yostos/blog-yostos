@@ -196,5 +196,5 @@ Grafanaで見るPiの温度は40℃台にとどまり、性能制限は一度も
 ## 関連記事
 
 - [3年落ちのRaspberry PiとClaude Codeで時事トレンド日報を作る](@/blog/2026/11/bluesky-trends-digest/index.md)
-- [Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン](@/blog/2026/12/emacs-pi/index.md)
-- [ラズパイで自宅にADS-B受信局を作った](@/blog/2026/12/ads-b/index.md)
+- [Raspberry Pi 4でポータブルEmacs専用機を作る｜EXWMとHHKB](@/blog/2026/12/emacs-pi/index.md)
+- [Raspberry PiでADS-B受信局を自作｜受信距離と網入りガラスの影響](@/blog/2026/12/ads-b/index.md)

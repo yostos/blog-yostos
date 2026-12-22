@@ -2,6 +2,7 @@
 title = "無料で始める Cloudflare セキュリティ対策"
 description = "個人ブログにAI Chat機能を追加した翌日、スキャンボットの集中アクセスを確認しました。Cloudflareの無料プランだけで実施できるBot Fight Mode、WAFカスタムルール、Rate Limitingの3つの対策を紹介します。"
 date = 2026-03-23
+updated = 2026-12-23
 [taxonomies]
 tags = ["Tech", "Security"]
 [extra]
@@ -22,6 +23,14 @@ Rate Limiting の3層防御を設定しました。\
 <!-- textlint-enable -->
 
 <!-- more -->
+
+<!-- textlint-disable -->
+
+{% <admonition type="note" title="2026年12月23日追記"> %}
+この記事は2026年3月時点の設定です。その後、対策1のBot Fight Modeはオフにしました。正規の検索エンジンやAI検索のクローラーまで誤って止めるおそれがあるためです。対策2のWAFカスタムルールと対策3のRate Limitingは、現在も有効です。現在の設定は[Cloudflareの機能をまとめた記事](@/blog/2026/02/cloudflare-benefits/index.md)で紹介しています。
+{% </admonition> %}
+
+<!-- textlint-enable -->
 
 ## 公開翌日に何が起きたか
 

@@ -1,0 +1,26 @@
+{#- トップページの Featured Articles。content/_index.md の extra.featured_articles に並べた記事を、カバー画像付きのカードで順に表示する -#}
+{%- if section?.extra?.featured_articles -%}
+<section id="featured-articles" aria-labelledby="featured-articles-title">
+    <h2 id="featured-articles-title">Featured Articles</h2>
+    <ul>
+        {%- for article_path in section.extra.featured_articles %}
+            {%- set article = get_page(path=article_path) %}
+            {#- local_image は記事のディレクトリからの相対パス、または / から始まるパス（list_posts.html と同じ扱い） -#}
+            {%- set cover = "" %}
+            {%- if article.extra.local_image %}
+                {%- set article_dir = (article.relative_path | split(pat="/"))[:-1] | join(sep="/") %}
+                {%- set cover = article.extra.local_image if article.extra.local_image is starting_with(pat="/") else article_dir ~ "/" ~ article.extra.local_image %}
+            {%- endif %}
+        <li>
+            <a class="no-hover-padding" href="{{ article.permalink }}">
+                {%- if cover %}
+                {%- set meta = get_image_metadata(path=cover, allow_missing=true) %}
+                <img src="{{ get_url(path=cover) }}" alt=""{% if meta.width %} width="{{ meta.width }}"{% endif %}{% if meta.height %} height="{{ meta.height }}"{% endif %}>
+                {%- endif %}
+                <span class="featured-title">{{ article.title }}</span>
+            </a>
+        </li>
+        {%- endfor %}
+    </ul>
+</section>
+{%- endif -%}

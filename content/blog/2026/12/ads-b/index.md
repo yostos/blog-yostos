@@ -1,9 +1,10 @@
 +++
-title = "ラズパイで自宅にADS-B受信局を作った"
+title = "Raspberry PiでADS-B受信局を自作｜受信距離と網入りガラスの影響"
 description = """
 頭上の飛行機が電波で知らせる位置を、Raspberry Piと小さなUSB受信機で自宅から受信してみました。アンテナ1本の受信局で、どこまで遠くの飛行機が見えるのでしょうか。
 """
 date = 2026-12-18T07:43:00+09:00
+updated = 2026-12-23
 
 [extra]
 social_media_card = "ogp.webp"
@@ -157,4 +158,4 @@ readsbの統計でも、開閉の前後の15分間（16:08〜16:23と16:32〜16:
 
 - [3年落ちのRaspberry Pi 4は家庭内サーバーとして使い物になるか](@/blog/2026/11/raspberry-pi/index.md)
 - [3年落ちのRaspberry PiとClaude Codeで時事トレンド日報を作る](@/blog/2026/11/bluesky-trends-digest/index.md)
-- [Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン](@/blog/2026/12/emacs-pi/index.md)
+- [Raspberry Pi 4でポータブルEmacs専用機を作る｜EXWMとHHKB](@/blog/2026/12/emacs-pi/index.md)
