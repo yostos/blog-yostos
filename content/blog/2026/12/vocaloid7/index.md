@@ -1,9 +1,10 @@
 +++
-title = "VOCALOID7にアップグレードして標準ボイスバンクasaで歌わせてみました"
+title = "VOCALOID7レビュー｜標準ボイスバンクasaを無調整で歌わせてみた"
 description = """
 約4年ぶりの新バージョンとなるVOCALOID7が発売され、VOCALOID6からのアップグレードが発売記念価格で安くなっていたので購入しました。同梱の標準ボイスバンクasaを無調整のまま使ってPerfumeの「love the world」をカバーし、普段使っているSynthesizer Vと比べてどう感じたかをまとめました。
 """
 date = 2026-12-15
+updated = 2026-12-23
 
 [extra]
 social_media_card = "ogp.webp"

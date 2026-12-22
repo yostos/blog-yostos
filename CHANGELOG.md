@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Featured Articles cards with covers on the home page, listed in
+  `featured_articles` of `content/_index.md`
+- "Latest Articles" heading above the post list on the home page
+
 ## [2.0.0] - 2026-09-29
 
 ### Added

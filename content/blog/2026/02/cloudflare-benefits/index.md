@@ -2,6 +2,7 @@
 title = "Cloudflare無料プランだけで個人サイトのセキュリティが完結した話"
 description = "Cloudflareの無料プランで利用できるWAF・ボット対策・AIクローラー対策などのセキュリティ機能を、AWS AmplifyやGitHub Pagesと比較しながら紹介します。"
 date = 2026-02-20
+updated = 2026-12-23
 [taxonomies]
 tags = ["Tech", "Security"]
 [extra]
@@ -23,11 +24,11 @@ Cloudflareのアドバンテージは、次の3点です。
 
 ---
 
-つい3日前に[Cloudflareへ移転した](@/blog/2026/02/migration-to-cloudflare/index.md)ばかりです。構成はシンプルで、Cloudflareでドメインを取得し、GitHubリポジトリと連携して静的コンテンツをCloudflare Pages[^2]へデプロイしています。この構成だけでも思いの外多くの恩恵が得られたので、まとめておきます。
+このブログは2026年2月に[Cloudflareへ移転しました](@/blog/2026/02/migration-to-cloudflare/index.md)。構成はシンプルで、Cloudflareでドメインを取得し、GitHub Actionsでビルドした静的コンテンツをCloudflare Workersの静的アセット機能で配信しています。この構成だけでも思いの外多くの恩恵が得られたので、まとめておきます。
 
 ## Cloudflareでの設定
 
-Cloudflareのダッシュボードで有効にした機能を、カテゴリごとに紹介します。いずれも無料プランで利用でき、ほとんどがトグルひとつで有効にできるものです。なお、本記事の機能名やβ表記は2026年2月時点のCloudflare管理画面のUIに基づいています。
+Cloudflareのダッシュボードで設定できる機能を、カテゴリごとに紹介します。いずれも無料プランで利用でき、ほとんどがトグルひとつで有効にできるものです。なお、機能名やβ表記、このブログでの設定状況は2026年12月時点のCloudflare管理画面に基づいています。
 
 ### Edge Certificates
 
@@ -52,13 +53,15 @@ Cloudflareが発行・管理するSSL/TLS証明書と、HTTPS通信に関する�
 | 項目                                 | 説明                                                                                                                                                                           |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | AI Labyrinth                         | まだβ機能だが、robots.txt 等のクロールルールを無視して勝手にサイトをスクレイピングするボットに対して偽コンテンツを読ませて学習データを汚染させるという「ハニーポット」的な機能 |
-| Block AI bots                        | AI学習用クローラーをブロックする機能                                                                                                                                           |
+| AI Crawler and Agent access policies | 旧Block AI bots。AIボットをSearch・Agent・Trainingの3種類に分け、それぞれ許可するか拒否するかを選べる機能 |
 | Bot fight mode                       | 悪意のあるボット（スパム、クレデンシャルスタッフィング、DDoS等）を検知すると、JavaScriptチャレンジを出して人間かどうかを確認する                                               |
 | Browser Integrity Check              | 訪問者のHTTPヘッダーを検査して、不正なUser-Agentやスパムボットによく見られる異常なヘッダーパターンを検出し、脅威が見つかった場合はブロックページを表示する。                   |
 | Challenge passage                    | チャレンジ（CAPTCHA等）をクリアした訪問者が、再度チャレンジを求められるまでの有効時間                                                                                          |
 | HTTP DDoS attack protection          | HTTPレイヤーのDDoS攻撃を自動検知・緩和する。無料プランでもCloudflare Free Managed Ruleset（基本的なWAFルール）が付属する                                                       |
-| Manage your robots.txt               | Cloudflare が robots.txt を自動管理するβ機能。Content Signals Policyを選択すると、コンテンツの利用意図を用途別（検索・AI入力・AI学習）に宣言できる                             |
+| Enable Bot Preference Sync           | 旧Manage your robots.txt。AIボットの種類ごとのポリシーをrobots.txtに自動で反映し、コンテンツの利用意図をContent Signalsで宣言する。TrainingをDisallowにしていれば、学習用クローラーをエッジでも遮断する |
 | Network-layer DDoS attack protection | DDoS保護                                                                                                                                                                       |
+
+このうちAI LabyrinthとBot fight modeは、現在オフにしています。AI Labyrinthは効果を観測で確かめられなかったため、運用の単純さを優先して2026年12月に止めました。Bot fight modeは正規の検索エンジンやAI検索のクローラーまで誤って止めるおそれがあり、守るべき機密のない静的ブログでは利点が上回らないと判断しました。
 
 ### DNS
 
@@ -67,7 +70,7 @@ DNS応答の改ざん防止やメールのなりすまし対策など、ドメ�
 | 項目           | 説明                                                                                                     |
 | -------------- | -------------------------------------------------------------------------------------------------------- |
 | DNSSEC         | DNSレスポンスに暗号署名を付与して、DNS応答の偽造（DNSキャッシュポイズニング等）を防ぐ                    |
-| Email Security | 有効にしてDMARCの設定。メール送信の予定はないので、SPFは"v=spf1 -all"で設定。DMARCは"v=DMARC1; p=reject" |
+| Email Security | 有効にしてDMARCの設定。メール送信の予定はないので、SPFは"v=spf1 -all"で設定。DMARCは"v=DMARC1; p=reject"。メールを受信しないことを示すNull MX（`0 .`）も登録 |
 
 ### Speed
 
@@ -84,7 +87,7 @@ DNS応答の改ざん防止やメールのなりすまし対策など、ドメ�
 
 ## 以前のプラットフォームとの比較
 
-昨年までAmazon Amplify、先月までGitHub Pagesで運用していました。
+2025年まではAmazon Amplify、2026年1月まではGitHub Pagesで運用していました。
 上記で挙げたCloudflareの機能が、それぞれの環境ではどうだったかを比較してみます。特にセキュリティ列の差に注目してください。
 
 - ○: 標準/無料で利用可能
@@ -102,12 +105,12 @@ DNS応答の改ざん防止やメールのなりすまし対策など、ドメ�
 | Automatic HTTPS Rewrites             |            ×             |            ×            | 他では混在コンテンツを自分で探して直す必要がある                          |
 | Certificate Transparency Monitoring  |      △（ACMの一部）      |            ×            | 不正な証明書発行の早期発見に差が出る                                      |
 | AI Labyrinth                         |            ×             |            ×            | ワンクリックでAIスクレイピングに対抗できる機能は他にない                  |
-| Block AI bots                        |   △（WAFルールで対応）   |            ×            | AWSは自前でルールを書く手間とWAF費用がかかる                              |
+| AI Crawler and Agent access policies |   △（WAFルールで対応）   |            ×            | AWSは自前でルールを書く手間とWAF費用がかかる                              |
 | Bot fight mode                       | △（WAF Bot Control有料） |            ×            | AWSで同等機能を得るにはBot Control（月額$10〜＋リクエスト従量課金）が必要 |
 | Browser Integrity Check              |     △（WAFで部分的）     |            ×            | AWSでは同等ルールの自作が必要で、運用負荷が高い                           |
 | Challenge passage                    |         △（WAF）         |            ×            | Cloudflareはチャレンジの有効期間まで細かく制御できる                      |
 | HTTP DDoS attack protection          |      △（WAFは有料）      |            ×            | 無料でWAFまで付くのはCloudflareの大きな強み                               |
-| Manage your robots.txt               |            ×             |            ×            | 増え続けるAIクローラーへの対応を自動化できる機能は他にない                |
+| Enable Bot Preference Sync           |            ×             |            ×            | 増え続けるAIクローラーへの対応を自動化できる機能は他にない                |
 | Network-layer DDoS attack protection |   ○（Shield Standard）   |            ○            |                                                                           |
 | DNSSEC                               |      ○（Route 53）       | △（DNS providerに依存） | Cloudflareはワンクリック、DNS一体管理なので設定が圧倒的に楽               |
 | Email Security                       |      ○（Route 53）       | △（DNS providerに依存） | 同上。DNS管理とセットなのでSPF/DMARCの設定も迷わない                      |
@@ -120,19 +123,21 @@ DNS応答の改ざん防止やメールのなりすまし対策など、ドメ�
 
 ## AI時代のコンテンツ保護
 
-Cloudflareの無料プランには、AIクローラーに対応する機能が複数用意されています。これらは独立した機能ですが、組み合わせると多層的な防御になります。
+Cloudflareの無料プランには、AIクローラーに対応する機能が複数用意されています。このブログでの設定とあわせて整理します。
 
-| 機能                   | レイヤー       | 役割                                                                                                        |
-| ---------------------- | -------------- | ----------------------------------------------------------------------------------------------------------- |
-| Content Signals Policy | 意思表示       | robots.txt内でコンテンツの用途別に許可/拒否を宣言する。強制力はなく、善意あるクローラーへの「お願い」       |
-| Block AI bots          | 技術的ブロック | Cloudflareが「AI学習用」と分類するクローラーをWAFレベルでブロックする。検索エンジンやAIアシスタントは対象外 |
-| AI Labyrinth           | 欺瞞防御       | ブロックを無視するクローラーに偽コンテンツを読ませ、学習データを汚染させるハニーポット                      |
+| 機能 | レイヤー | 役割 | このブログの設定 |
+| --- | --- | --- | --- |
+| Content Signals Policy | 意思表示 | robots.txt内でコンテンツの用途別に許可/拒否を宣言する。強制力はなく、善意あるクローラーへの「お願い」 | `search=yes, ai-train=no, use=reference` |
+| AI Crawler and Agent access policies | 意思表示と技術的ブロック | ボットの種類ごとに許可/拒否を選ぶ。TrainingをDisallowにするとrobots.txtで拒否を伝え、Bot Preference Syncが有効ならエッジでも遮断する | SearchとAgentはAllow、TrainingはDisallow。Bot Preference Syncは有効 |
+| AI Labyrinth | 欺瞞防御 | クロールルールを無視するクローラーに偽コンテンツを読ませるハニーポット | オフ |
 
-ポイントは、Content Signals PolicyとBlock AI botsの役割分担です。Content Signals Policyでは `search=yes, ai-input=yes, ai-train=no` のように宣言し、「検索やAI回答での引用はOKだが、モデルの学習には使うな」という意思を伝えます。しかし宣言はあくまで「お願い」なので、AI学習用クローラーに対してはBlock AI botsがWAFレベルで実際にアクセスを遮断します。それでもすり抜けてくるクローラーにはAI Labyrinthが偽データを食わせます。
+Content Signals Policyでは「検索への掲載や、抜粋とリンクによる参照はOKだが、モデルの学習には使うな」という意思を伝えています。AIの回答生成への入力を表す `ai-input` は指定しておらず、許可も拒否も表明していません。
 
-さらに、AI Crawl ControlのCrawlersタブではクローラーごとに個別のAllow/Blockを設定できます。たとえば「ChatGPT-Userは許可するがBytespiderはブロックする」といった細かい制御も可能です。
+宣言はあくまで「お願い」なので、無視するクローラーには効きません。そこを補うのが[エッジでの遮断](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/)です。このブログに対してGPTBotやClaudeBotなど学習用クローラーのUser-Agentを名乗るリクエストを送ると、403が返ります。一方、検索と学習を兼ねるクローラーは、TrainingをDisallowにしてもエッジでの遮断から除外されます。この種のクローラーの扱いは[7月の見直し記事](@/blog/2026/07/cloudflare-ai-access-review/index.md)で取り上げました。
 
-この多層構成により、AI検索からの流入を確保しつつ学習目的のスクレイピングは拒否するという運用が、無料プランだけで実現できます。
+さらに、AI Crawl ControlのSecurity画面ではクローラーごとに個別のAllow/Blockを設定できます。たとえば「ChatGPT-Userは許可するがBytespiderはブロックする」といった細かい制御も可能です。このブログでは種類ごとのポリシーに任せ、個別のブロックは使っていません。
+
+この構成により、AI検索からの流入を確保しつつ学習目的のスクレイピングは拒否するという運用が、無料プランだけで実現できます。
 
 ## Cloudflareの評価
 
@@ -140,12 +145,10 @@ Cloudflareの無料プランには、AIクローラーに対応する機能が�
 
 1つ目は、無料プランでのセキュリティの充実度です。AWSで同等のボット対策やWAFを実現しようとすると、AWS WAFやBot Controlの追加費用と自前でのルール作成が必要でした。GitHub Pagesではユーザーが設定できるセキュリティ機能はほとんどありません。Cloudflareでは、AIボットのブロック、Bot fight mode、WAFまで無料プランに含まれており、しかもダッシュボードのトグルひとつで有効にできます。
 
-2つ目は、DNS・証明書・セキュリティ・CDNがひとつのダッシュボードに統合されている点です。AWSではRoute 53、CloudFront、ACM、WAFと複数サービスをまたいで設定する必要がありました。GitHub PagesではDNSが外部依存のため、DNSSECやSPF/DMARCの設定は利用するDNSプロバイダ次第でした。Cloudflareではドメイン取得からDNSSEC、メールセキュリティ、デプロイまで一箇所で完結するため、設定の見通しがよく管理も楽です。
+2つ目は、DNS・証明書・セキュリティ・CDNがひとつのダッシュボードに統合されている点です。AWSではRoute 53、CloudFront、ACM、WAFと複数サービスをまたいで設定する必要がありました。GitHub PagesではDNSが外部依存のため、DNSSECやSPF/DMARCの設定は利用するDNSプロバイダ次第でした。Cloudflareではドメイン取得からDNSSEC、メールセキュリティ、配信まで一箇所で管理できるため、設定の見通しがよく管理も楽です。
 
-3つ目は、他のサービスでは提供されていない独自機能です。前述のとおり、Content Signals PolicyからBlock AI bots、AI Labyrinthまで、AIクローラーへの多層的な対応が無料プランだけで揃います。加えて、Speculation Rules APIを活用したSpeed BrainやTLS 1.3の0-RTT再接続など、パフォーマンス面でも独自の機能が提供されています。特にAIクローラー対策は今後ますます重要になる領域であり、「意思表示」と「技術的ブロック」と「欺瞞防御」を組み合わせた構成がワンクリックで手に入るのは大きな安心感があります。
+3つ目は、他のサービスでは提供されていない独自機能です。前述のとおり、Content Signals Policyからボットの種類ごとのポリシー、AI Labyrinthまで、AIクローラーへの対応手段が無料プランだけで揃います。加えて、Speculation Rules APIを活用したSpeed BrainやTLS 1.3の0-RTT再接続など、パフォーマンス面でも独自の機能が提供されています。特にAIクローラー対策は今後ますます重要になる領域であり、「意思表示」と「技術的ブロック」を組み合わせた構成がダッシュボードの操作だけで手に入るのは大きな安心感があります。
 
 個人の静的サイトという用途では、Cloudflareの無料プランだけで「やりたいことが全部できる」状態になりました。以前はAWSの複数サービスを組み合わせて実現していたことが、Cloudflareではひとつのダッシュボードで、しかも無料で手に入ります。移行してよかったと素直に思います。
-
-[^2]: Cloudflare Pagesは現在、Cloudflare Workersとの[統合が進んでいる](https://blog.cloudflare.com/pages-and-workers-are-converging-into-one-experience/)。将来的にはWorkersの静的アセット機能に一本化される見込みだが、Pages自体も引き続き利用可能。
 
 <!-- textlint-enable -->

@@ -1,9 +1,10 @@
 +++
-title = "Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン"
+title = "Raspberry Pi 4でポータブルEmacs専用機を作る｜EXWMとHHKB"
 description = """
 Raspberry Pi 4をWaveshareの7.9インチ横長ディスプレイの裏に取り付け、HHKBと組み合わせて持ち運べるEmacs専用機を作りました。デスクトップ環境を入れず、画面全体をEmacsだけで使い、1280×400の細長いディスプレイに最適となるよう調整しました。
 """
 date = 2026-12-04
+updated = 2026-12-23
 
 [extra]
 social_media_card = "ogp.webp"
@@ -216,4 +217,4 @@ Raspberry Pi 4と7.9インチの横長ディスプレイを重ねて4cmのケー
 
 - [3年落ちのRaspberry Pi 4は家庭内サーバーとして使い物になるか](@/blog/2026/11/raspberry-pi/index.md)
 - [3年落ちのRaspberry PiとClaude Codeで時事トレンド日報を作る](@/blog/2026/11/bluesky-trends-digest/index.md)
-- [ラズパイで自宅にADS-B受信局を作った](@/blog/2026/12/ads-b/index.md)
+- [Raspberry PiでADS-B受信局を自作｜受信距離と網入りガラスの影響](@/blog/2026/12/ads-b/index.md)

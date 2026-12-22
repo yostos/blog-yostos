@@ -4,7 +4,7 @@ description = """
 大半の開発者がVS Codeを使い、Vimでさえ少数派となり、Emacsユーザーなどほとんど見かけなくなった今日、私は十数年ぶりにNeovimからEmacsへ戻りました。懐古趣味がないとは言えませんが、生成AIの時代だからこそEmacsを選ぶだけの理由があります。
 """
 date = 2026-10-07
-updated = 2026-11-10
+updated = 2026-12-23
 [extra]
 social_media_card = "ogp.webp"
 local_image = "cover.avif"
@@ -29,7 +29,13 @@ tags = ["Tech", "Editor"]
 
 大半の開発者がVS Codeを使いVimでさえ少数派となりEmacsユーザーなどほとんど見かけなくなった今日、あえてのEmacsです。懐古趣味がないとは言えませんが、生成AIの時代だからこそEmacsを選ぶだけの理由があります。
 
-私のinit.elの中身は、連載「[AI時代のEmacs設定術](@/blog/2026/10/emacs-init-el/_index.md)」で機能ごとに解説しています。この記事では、設定の前提となるEmacsを選んだ理由を書きます。
+私のinit.elの中身は、連載「AI時代のEmacs設定術」で機能ごとに解説しています。この記事では、設定の前提となるEmacsを選んだ理由を書きます。
+
+<!-- textlint-disable -->
+
+{{< linkcard url="https://codedchords.dev/blog/2026/10/emacs-init-el/" />}}
+
+<!-- textlint-enable -->
 
 ## そもそもEmacsユーザーだった
 

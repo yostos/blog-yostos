@@ -1,6 +1,6 @@
 base_url = "https://codedchords.dev"
 title = "Coded Chords"
-description = "A personal blog"
+description = "元ITエンジニアが、テクノロジー、ギター、音楽制作、ドローン、時事問題について、実体験と独自の視点から綴る個人ブログ。"
 author = "Toshiyuki Yoshida"
 
 theme = "tabi"
@@ -32,7 +32,7 @@ theme = "catppuccin-frappe"
 style = "class"             # tabi必須
 
 [extra]
-base_canonical_url = "https://codedchords.dev" # 各ページに自己参照canonicalを出力（記事のcanonical_urlが優先）
+base_canonical_url = "https://codedchords.dev"                                                                                       # 各ページに自己参照canonicalを出力（記事のcanonical_urlが優先）
 enable_csp = false
 theme_switcher = true
 show_reading_time = true

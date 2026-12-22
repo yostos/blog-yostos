@@ -666,3 +666,74 @@ figure.blockquote figcaption {
     transition: none;
   }
 }
+
+/* トップページの Featured Articles。カバー画像付きのカードを横に並べる */
+#featured-articles {
+  margin-block: 0.5rem 2rem;
+}
+
+#featured-articles h2 {
+  margin-block: 0 0.75rem;
+  color: var(--text-color-high-contrast);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2em;
+}
+
+#featured-articles ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#featured-articles li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+
+/* 画像とタイトルを1つのリンクにまとめる。幅はここで決め、両方をそろえる */
+#featured-articles li a {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+}
+
+/* テーマ既定の背景色付きホバーはカード全体を塗るので、下線に替える */
+#featured-articles li a:hover {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+#featured-articles li a:hover .featured-title {
+  text-decoration: underline;
+}
+
+#featured-articles li img {
+  display: block;
+  margin: 0 0 0.25rem;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+#featured-articles .featured-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty; /* 最後の行が極端に短くなるのを防ぐ */
+  word-break: auto-phrase; /* 文節の切れ目で折り返す（Chromium 系のみ） */
+}
+
+@media only screen and (max-width: 600px) {
+  #featured-articles ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
