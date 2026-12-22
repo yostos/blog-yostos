@@ -144,3 +144,17 @@ readsbの統計でも、開閉の前後の15分間（16:08〜16:23と16:32〜16:
 マンションの改装後に配管の穴を通してアンテナを外に出せたら、北西150km以遠の機体が窓を開けたときと同じくらい見えるか、もう一度比べてみたいと思います。
 
 自宅で受信したデータは、FR24にも送っています。窓際の小さなアンテナ1本で、自分も、世界中の人が眺めるFR24の地図を支える一人になりました。
+
+---
+
+<!-- textlint-disable -->
+
+{{< product asin="B081YD3VL5" />}}
+
+<!-- textlint-enable -->
+
+## 関連記事
+
+- [3年落ちのRaspberry Pi 4は家庭内サーバーとして使い物になるか](@/blog/2026/11/raspberry-pi/index.md)
+- [3年落ちのRaspberry PiとClaude Codeで時事トレンド日報を作る](@/blog/2026/11/bluesky-trends-digest/index.md)
+- [Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン](@/blog/2026/12/emacs-pi/index.md)

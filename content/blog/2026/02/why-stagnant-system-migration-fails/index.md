@@ -13,7 +13,6 @@ tags = ["Tech", "IT Governance"]
 [extra]
 social_media_card = "ogp.webp"
 mermaid = true
-canonical_url = "https://zenn.dev/yostos/articles/why-stagnant-system-migration-fails"
 +++
 
 <!-- textlint-disable -->

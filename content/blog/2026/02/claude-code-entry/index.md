@@ -10,7 +10,6 @@ date = 2026-02-18
 tags = ["Tech", "Generative AI"]
 [extra]
 social_media_card = "ogp.webp"
-canonical_url = "https://zenn.dev/yostos/articles/claude-code-entry"
 +++
 
 <!-- textlint-disable -->

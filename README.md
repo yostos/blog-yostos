@@ -155,6 +155,19 @@ and the cover image.
 <!-- textlint-enable -->
 ```
 
+For anything else, use the `product` component with the Amazon ASIN; it shows
+Amazon and Rakuten Ichiba links. Create the data in `content/products/<ASIN>/`
+with `bash scripts/new-product.sh`, which asks for the ASIN, the product name,
+the maker, the image (a file or an https URL) and the Rakuten URL.
+
+```markdown
+<!-- textlint-disable -->
+
+{{< product asin="B0XXXXXXXX" />}}
+
+<!-- textlint-enable -->
+```
+
 ## OGP Image Generation
 
 Each article has an auto-generated OGP image (`ogp.webp`) for social media sharing.
@@ -219,7 +232,8 @@ scripts/
   generate-ogp.mjs      # OGP image generator
   new-book.sh           # Create book data for the book component
   new-magazine.sh       # Create magazine data for the magazine component
-  lib/common.sh         # Functions shared by new-book.sh and new-magazine.sh
+  new-product.sh        # Create product data for the product component
+  lib/common.sh         # Functions shared by the new-*.sh scripts
   fonts/                # OGP fonts (gitignored - obtain separately, see Font Setup)
 config.toml           # Zola configuration
 CLAUDE.md             # Claude Code AI assistant configuration

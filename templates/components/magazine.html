@@ -40,7 +40,9 @@
     lines after a blank line inside an HTML block become a code block. -#}
 {%- set dir = "magazines/" ~ jan ~ "/" %}
 {%- set d = load_data(path="content/" ~ dir ~ "magazine.toml") %}
-{%- set cover_word = "表紙" %}
+{%- set card_class = "book" %}
+{%- set cover_alt = "『" ~ d.title ~ "』の表紙" %}
+{%- set rakuten_label = "楽天ブックス" %}
 {%- set meta = [d.publisher] %}
 {%- include "partials/shop_card.html" %}
 {% endcomponent magazine %}

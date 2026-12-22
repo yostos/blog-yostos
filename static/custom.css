@@ -473,7 +473,7 @@ figure.blockquote figcaption {
 }
 
 /* book コンポーネント（書籍のアフィリエイトリンク、docs/book-component-spec.md）
-   magazine コンポーネントも同じクラスを使う。
+   magazine コンポーネントも同じクラスを使う。product コンポーネントは .book-product を足す。
    カードは枠線だけで影を付けず、書影だけを本の実物らしく見せる（背の陰影と落ち影）。
    色は tabi の変数を使い、ライト／ダークの両方に追従する。ショップの色は小さな印だけに使う */
 .book {
@@ -523,6 +523,16 @@ figure.blockquote figcaption {
   );
   content: "";
   pointer-events: none;
+}
+
+/* 物販（product コンポーネント）の画像は本ではないので、背の陰影と落ち影を付けない */
+.book-product .book-cover::after {
+  content: none;
+}
+
+.book-product .book-cover img {
+  border-radius: 4px;
+  box-shadow: none;
 }
 
 .book-body {

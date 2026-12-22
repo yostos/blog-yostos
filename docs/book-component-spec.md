@@ -109,8 +109,8 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
 ## コンポーネント
 
 `templates/components/book.html` と、`static/custom.css` の book コンポーネントの節で作る。
-カードの HTML は雑誌（magazine コンポーネント）と共通で、`templates/partials/shop_card.html` にある。
-`book.html` はデータを読み、著者・出版社の行と書影の呼び名（「書影」）を決めて、この部品を `include` する。
+カードの HTML は雑誌（magazine コンポーネント）・物販（product コンポーネント）と共通で、`templates/partials/shop_card.html` にある。
+`book.html` はデータを読み、著者・出版社の行、書影の代替テキスト、楽天のボタンの表記などを決めて、この部品を `include` する。
 
 - 書影の左に、書名・著者・出版社と、ボタン（Amazon、Kindle、楽天ブックス、図書館）を並べる。
   書名のリンク先は Amazon
@@ -145,8 +145,8 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
 書影は WebP ならそのまま、ほかの形式（PNG、JPEG、AVIF、HEIC など）は可逆圧縮の WebP に変換する。
 フォルダーがすでにあるときは、上書きするか確かめる。
 
-`new-magazine.sh` と共通の処理（入力の読み取り、楽天ブックスの検索、書影の変換など）は
-`scripts/lib/common.sh` にあり、両方のスクリプトが `source` する。
+`new-magazine.sh`・`new-product.sh` と共通の処理（入力の読み取り、楽天ブックスの検索、書影の変換など）は
+`scripts/lib/common.sh` にあり、各スクリプトが `source` する。
 確認のときに表示する商品名は、HTML の文字参照（`&amp;` など）を元の文字に戻してから出す。
 
 ## 雑誌（magazine コンポーネント）
@@ -184,6 +184,39 @@ Kindle 版の ASIN による直接のリンクにした。`kindle_asin` がな�
 | `asin` | Amazon の ASIN | Yes |
 | `kindle_asin` | Kindle 版の ASIN | No |
 | `rakuten_url` | 楽天ブックスの商品 URL。ないときは楽天のリンクを出さない | No |
+
+## 物販（product コンポーネント）
+
+書籍と雑誌以外の商品は product コンポーネントで扱う。カエレバで生成した HTML の代わりに使う。
+既存の記事のカエレバのリンクは置き換えず、新しい記事から使う。
+
+```markdown
+<!-- textlint-disable -->
+
+{{< product asin="B0XXXXXXXX" />}}
+
+<!-- textlint-enable -->
+```
+
+- データは `content/products/<ASIN>/` に `product.toml` と、必要なら `cover.webp` を置く。
+  `_index.md` は `render = false`。リンクは Amazon が基本なので、フォルダー名は ASIN にする
+- 表示は book と同じ部品（`templates/partials/shop_card.html`）と CSS（`.book`）を使う。
+  クラス `.book-product` を足し、画像に本の背の陰影と落ち影を付けない
+- ボタンは Amazon・楽天市場。Kindle と図書館は出さない
+- 楽天市場の商品ページは売り切れや出品終了で消えやすいので、商品名で検索する URL を既定にする
+- 商品名はショップの宣伝文句を含めず、自分で短く付ける
+- 画像は自分で撮った写真を基本にし、ないときは `https://` の画像 URL を書く
+- `bash scripts/new-product.sh` で、ASIN、商品名、メーカー、画像の URL かファイルのパス、
+  楽天市場の URL を順に聞いて作る。画像のファイルは向きを直し、メタデータを除いて、
+  800px 四方に収まる WebP（非可逆）にする。URL の画像は保存せず、URL のまま書く
+
+| 属性 | 内容 | 必須 |
+|---|---|---|
+| `asin` | Amazon の ASIN。フォルダー名と同じ | Yes |
+| `title` | 商品名 | Yes |
+| `maker` | メーカー | Yes |
+| `cover_url` | 商品画像。book と同じ扱い（省略時は `cover.webp`） | No |
+| `rakuten_url` | 楽天市場の検索結果か商品の URL。ないときは楽天のリンクを出さない | No |
 
 ## 未決事項
 

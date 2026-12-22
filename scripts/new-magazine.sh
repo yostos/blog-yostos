@@ -27,18 +27,6 @@ MAGAZINES_DIR="${MAGAZINES_DIR:-$ROOT/content/magazines}"
 source "$ROOT/scripts/lib/common.sh"
 require_commands
 
-# 必須の文字列を聞く
-ask_required() {
-  local prompt=$1 value
-  while :; do
-    ask value "$prompt: "
-    value=$(echo "$value" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
-    [[ -n $value ]] && break
-    echo "入力してください" >&2
-  done
-  echo "$value"
-}
-
 # --- JAN ---
 while :; do
   ask input "JAN コード（491 で始まる13桁）: "
@@ -61,12 +49,7 @@ confirm_overwrite "$dir"
 title=$(ask_required "雑誌名（何月号まで含める）")
 
 # --- ASIN ---
-while :; do
-  ask asin "Amazon の ASIN: "
-  asin=$(printf '%s' "$asin" | tr -d ' ' | tr '[:lower:]' '[:upper:]')
-  [[ $asin =~ ^[0-9A-Z]{10}$ ]] && break
-  echo "ASIN は英数字10文字です"
-done
+ask_asin
 
 # --- Kindle 版の ASIN ---
 ask_kindle_asin

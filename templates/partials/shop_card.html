@@ -1,6 +1,7 @@
 {#- ============================================================
-    shop_card.html - Card markup shared by the book and magazine
-    components (templates/components/book.html, magazine.html)
+    shop_card.html - Card markup shared by the book, magazine and
+    product components (templates/components/book.html,
+    magazine.html, product.html)
 
     Copyright (c) 2026 Toshiyuki Yoshida
     Released under the MIT License.
@@ -10,19 +11,23 @@
 
 
     Included from a component, which sets these variables first:
-      d          - the item data loaded from book.toml / magazine.toml
-      dir        - the data folder under content/, ending with "/"
-      cover_word - what the cover is called in the alt text
-                   ("書影" for books, "表紙" for magazines)
-      meta       - lines under the title (author, publisher, ...)
-      config     - the site config, for the affiliate IDs
+      d             - the item data loaded from book.toml /
+                      magazine.toml / product.toml
+      dir           - the data folder under content/, ending with "/"
+      card_class    - class of the card ("book", or "book book-product"
+                      for products)
+      cover_alt     - alt text of the image
+      rakuten_label - text of the Rakuten button ("楽天ブックス" or
+                      "楽天市場")
+      meta          - lines under the title (author, publisher, ...)
+      config        - the site config, for the affiliate IDs
 
     Item data used here:
       title, asin           - required
       cover_url             - cover file in the data folder, or an
                               https:// URL (default: cover.webp)
       kindle_asin           - no Kindle link without it
-      rakuten_url           - no Rakuten Books link without it
+      rakuten_url           - no Rakuten link without it
       isbn13                - no library (Calil) link without it
     Design: docs/book-component-spec.md
     ============================================================ -#}
@@ -45,9 +50,9 @@
   {%- set cover_w = img.width %}
   {%- set cover_h = img.height %}
 {%- endif %}
-<div class="book">
+<div class="{{ card_class }}">
 <span class="book-ad">広告</span>
-<div class="book-cover"><img src="{{ cover_src }}" alt="『{{ d.title | escape }}』の{{ cover_word }}"{% if cover_w %} width="{{ cover_w }}" height="{{ cover_h }}"{% endif %} loading="lazy" /></div>
+<div class="book-cover"><img src="{{ cover_src }}" alt="{{ cover_alt | escape }}"{% if cover_w %} width="{{ cover_w }}" height="{{ cover_h }}"{% endif %} loading="lazy" /></div>
 <div class="book-body">
 <p class="book-title"><a href="{{ amazon_url }}" target="_blank" rel="sponsored noopener">{{ d.title | escape }}</a></p>
 <p class="book-meta">{% for line in meta %}{% if not loop.first %}<br />{% endif %}{{ line | escape }}{% endfor %}</p>
@@ -58,7 +63,7 @@
 <a class="book-shop no-hover-padding" data-shop="kindle" href="https://www.amazon.co.jp/dp/{{ d.kindle_asin }}?tag={{ tag }}" target="_blank" rel="sponsored noopener">Kindle</a>
 {%- endif %}
 {%- if d.rakuten_url is defined %}
-<a class="book-shop no-hover-padding" data-shop="rakuten" href="https://hb.afl.rakuten.co.jp/hgc/{{ config.extra.affiliate.rakuten_id }}/?pc={{ d.rakuten_url | urlencode_strict }}" target="_blank" rel="sponsored noopener">楽天ブックス</a>
+<a class="book-shop no-hover-padding" data-shop="rakuten" href="https://hb.afl.rakuten.co.jp/hgc/{{ config.extra.affiliate.rakuten_id }}/?pc={{ d.rakuten_url | urlencode_strict }}" target="_blank" rel="sponsored noopener">{{ rakuten_label }}</a>
 {%- endif %}
 {%- if d.isbn13 is defined %}
 <a class="book-shop no-hover-padding" data-shop="library" href="https://calil.jp/book/{{ d.isbn13 | replace(from="-", to="") }}" target="_blank" rel="noopener">図書館</a>

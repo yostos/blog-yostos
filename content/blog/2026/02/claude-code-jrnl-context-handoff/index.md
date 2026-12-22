@@ -16,7 +16,6 @@ tags = ["Tech", "Generative AI"]
 [extra]
 mermaid = true
 social_media_card = "ogp.webp"
-canonical_url = "https://zenn.dev/yostos/articles/claude-code-jrnl-context-handoff"
 +++
 
 <!-- textlint-disable -->

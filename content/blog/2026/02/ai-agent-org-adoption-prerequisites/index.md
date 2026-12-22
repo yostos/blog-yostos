@@ -15,7 +15,6 @@ tags = ["Tech", "Generative AI"]
 [extra]
 local_image = "cover.webp"
 social_media_card = "ogp.webp"
-canonical_url = "https://zenn.dev/yostos/articles/ai-agent-org-adoption-prerequisites"
 +++
 
 <!-- textlint-disable -->
