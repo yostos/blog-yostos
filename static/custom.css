@@ -667,7 +667,7 @@ figure.blockquote figcaption {
   }
 }
 
-/* トップページの Featured Articles。カバー画像付きのカードを横に並べる */
+/* トップページの Featured Posts。カバー画像付きのカードを横に並べる */
 #featured-articles {
   margin-block: 0.5rem 2rem;
 }

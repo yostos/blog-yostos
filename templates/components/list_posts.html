@@ -6,6 +6,11 @@
 {% component list_posts(posts: array, @config: map, @lang: string, @section = {}, all_posts = [], max = 999999, metadata = "dates", @language_strings = {}, section_path = "", @paginator = {}, pinned_first = false, current_page = 1) %}
 
 {%- set separator = config.extra.separator | default(value="•") -%}
+{%- set is_home = section?.relative_path and section.relative_path is starting_with(pat="_index.") -%}
+{#- トップページでは一覧の見出し（Latest Posts）が h2 なので、記事タイトルは h3 にする。ほかの一覧はテーマと同じ h2 -#}
+{%- set title_level = 3 if is_home else 2 -%}
+{#- トップページの一覧は最初の画面より下にあるので、画像を遅延読み込みにする。ほかの一覧は先頭の画像が最初の画面に入るため付けない -#}
+{%- set img_loading = ' loading="lazy"' if is_home else "" -%}
 
 {# Separate pinned and regular posts from all_posts if available, otherwise from posts #}
 {% if pinned_first %}
@@ -130,14 +135,14 @@
                                     {% if post.extra.local_image_dark %}
                                         {# Show light image only in light mode, dark image only in dark mode #}
                                         {% set meta_dark = get_image_metadata(path=resolved_local_image_dark, allow_missing=true) %}
-                                        <img class="thumbnail-image img-dark"
+                                        <img{{ img_loading | safe }} class="thumbnail-image img-dark"
                                             alt="{{ post.extra.local_image_dark }}"
                                             src="{{ get_url(path=resolved_local_image_dark) }}"
                                             {% if meta_dark.width %}width="{{ meta_dark.width }}"{% endif %}
                                             {% if meta_dark.height %}height="{{ meta_dark.height }}"{% endif %}>
                                     {% endif %}
                                     {% set meta = get_image_metadata(path=resolved_local_image, allow_missing=true) %}
-                                    <img class="thumbnail-image{% if post.extra.local_image_dark %} img-light{% endif %}"
+                                    <img{{ img_loading | safe }} class="thumbnail-image{% if post.extra.local_image_dark %} img-light{% endif %}"
                                         alt="{{ post.extra.local_image }}"
                                         src="{{ get_url(path=resolved_local_image) }}"
                                         {% if meta.width %}width="{{ meta.width }}"{% endif %}
@@ -146,11 +151,11 @@
                                     {% if post.extra.remote_image_dark %}
                                         {# Show light image only in light mode, dark image only in dark mode #}
                                         {% set meta_dark = get_image_metadata(path=post.extra.remote_image_dark, allow_missing=true) %}
-                                        <img class="thumbnail-image img-dark"
+                                        <img{{ img_loading | safe }} class="thumbnail-image img-dark"
                                             alt="{{ post.extra.remote_image_dark }}"
                                             src="{{ get_url(path=post.extra.remote_image_dark) }}">
                                     {% endif %}
-                                    <img class="thumbnail-image{% if post.extra.remote_image_dark %} img-light{% endif %}"
+                                    <img{{ img_loading | safe }} class="thumbnail-image{% if post.extra.remote_image_dark %} img-light{% endif %}"
                                         alt="{{ post.extra.remote_image }}"
                                         src="{{ post.extra.remote_image }}">
                                 {% endif %}
@@ -173,9 +178,9 @@
                     </div>
                     {% endif %}
 
-                    <h2 class="bloglist-title">
+                    <h{{ title_level }} class="bloglist-title">
                         <a href="{{ post.permalink }}">{{ post.title }}</a>
-                    </h2>
+                    </h{{ title_level }}>
 
                     {% if post.taxonomies.tags %}
                         <div class="bloglist-tags">

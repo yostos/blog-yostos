@@ -8,9 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Featured Articles cards with covers on the home page, listed in
+- Featured Posts cards with covers on the home page, listed in
   `featured_articles` of `content/_index.md`
-- "Latest Articles" heading above the post list on the home page
+- "Latest Posts" heading above the post list on the home page
+- Structured data (JSON-LD): `WebSite` and `Person` on the home page,
+  `BlogPosting` on articles
+
+### Changed
+- Update tabi theme to `042d443` (v5.0.0 + 32 commits)
+- Lazy-load the images of Latest Posts on the home page
+
+### Fixed
+- `og:type` of the home page is now `website` instead of `article`
+- `og:locale` is now `ja_JP` instead of `en_GB`
+- Heading structure of the home page: one `h1` with the site name,
+  the braille logo is no longer a heading, and post titles are `h3`
 
 ## [2.0.0] - 2026-09-29
 
