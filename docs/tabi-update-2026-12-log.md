@@ -37,7 +37,7 @@
 | 変更 | このサイトへの影響 |
 |---|---|
 | トップページの `og:type` を `website` に（#744） | あり。`header.html` を上書きしているため、手作業での取り込みが必要 |
-| 404 ページに `noindex` を出力（#746） | あり。変数 `is_404` が `base.html` で定義され、上書き側の `header.html` の条件が働く。上書き側の値は `noindex, nofollow` |
+| 404 ページに `noindex` を出力（#746） | あり。変数 `is_404` が `base.html` で定義され、上書き側の `header.html` の条件が働く。上書き側の値は `noindex, nofollow`。ただし公開時点では、存在しない URL でこのページが使われていなかった（Step 10） |
 | トップページの `h1` を 1 つにする（#743） | あり。バナーの見出しが `h1` のまま残り、「Latest Articles」は `h2` になる（バナーは Step 6 で変更）。文字の大きさなどは `.section-title` クラスで決まるため、CSS の変更は不要 |
 | アーカイブやタグのページに `<main>` を追加 | あり。HTML の構造だけの変更 |
 | フッターの `<small>` の位置を修正（#735） | あり。行の高さを保つ CSS も同時に追加されている |
@@ -194,3 +194,34 @@ tabi 標準の文言に合わせ、見出しを Posts にそろえた。
 
 「All posts」は変更していない。画面に出ない `featured_articles` などの設定名、ファイル名、ID もそのままにした。
 このログの Step 7 までは、作業時点の表記（Articles）で書いている。
+
+### Step 9: 公開
+
+[PR #56](https://github.com/yostos/blog-yostos/pull/56) をマージし、2026-12-23 に公開した。
+本番の出力で、`og:type`、`og:locale`、構造化データ、見出し、画像の遅延読み込みが反映されていることを確認した。
+
+### Step 10: 公開後の修正
+
+**404 ページが表示されない問題**
+
+存在しない URL を開くと、ステータスは 404 だが本文が空で、真っ白なページになっていた。
+tabi が作る `404.html` は公開されていたが、Cloudflare Workers にそれを使う設定がなかった。
+
+`wrangler.toml` の `[assets]` に次の行を足した（[Cloudflare の説明](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)）。
+
+```toml
+not_found_handling = "404-page"
+```
+
+`src/index.js`（フォントを R2 から返す Worker）は変更していない。
+仮のページを置いた一時フォルダで `wrangler dev` を動かし、次の結果を確認した。
+
+| リクエスト | 結果 |
+|---|---|
+| `/`、`/about/` | 200。通常のページ |
+| 存在しないページ | 404。`404.html` の内容 |
+| 存在しないフォント（`/fonts/` 以下） | 404。`404.html` の内容 |
+
+**`loading="lazy"` の書き方**
+
+PR #56 のレビューの提案に沿い、変数 `img_loading` をやめて `{% if is_home %} loading="lazy"{% endif %}` と直接書く形にした。出力は変わらない。

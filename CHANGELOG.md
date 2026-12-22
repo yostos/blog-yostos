@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `og:locale` is now `ja_JP` instead of `en_GB`
 - Heading structure of the home page: one `h1` with the site name,
   the braille logo is no longer a heading, and post titles are `h3`
+- Serve the 404 page for missing URLs instead of an empty response
 
 ## [2.0.0] - 2026-09-29
 
