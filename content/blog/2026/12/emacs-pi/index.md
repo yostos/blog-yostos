@@ -204,3 +204,16 @@ Raspberry Pi 4と7.9インチの横長ディスプレイを重ねて4cmのケー
 
 うぅ、MacBook Proを持ち歩いたほうがスマートではないかという考えが頭をかすめますが、ご機嫌なEmacsマシンを毎日楽しんでいます。
 
+---
+
+<!-- textlint-disable -->
+
+{{< product asin="B081YD3VL5" />}}
+
+<!-- textlint-enable -->
+
+## 関連記事
+
+- [3年落ちのRaspberry Pi 4は家庭内サーバーとして使い物になるか](@/blog/2026/11/raspberry-pi/index.md)
+- [3年落ちのRaspberry PiとClaude Codeで時事トレンド日報を作る](@/blog/2026/11/bluesky-trends-digest/index.md)
+- [ラズパイで自宅にADS-B受信局を作った](@/blog/2026/12/ads-b/index.md)

@@ -32,6 +32,7 @@ theme = "catppuccin-frappe"
 style = "class"             # tabi必須
 
 [extra]
+base_canonical_url = "https://codedchords.dev" # 各ページに自己参照canonicalを出力（記事のcanonical_urlが優先）
 enable_csp = false
 theme_switcher = true
 show_reading_time = true

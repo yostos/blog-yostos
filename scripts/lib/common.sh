@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# common.sh - new-book.sh と new-magazine.sh が共通で使う関数
+# common.sh - new-book.sh、new-magazine.sh、new-product.sh が共通で使う関数
 #
 # 実行はせず、各スクリプトから source する。
 # 設計: docs/book-component-spec.md
@@ -62,6 +62,29 @@ confirm_overwrite() {
     ask yn "$1 はすでにあります。上書きしますか [y/N]: "
     [[ $yn == [yY] ]] || die "中止しました"
   fi
+}
+
+# 必須の文字列を聞いて標準出力に返す
+#   ask_required <プロンプト>
+ask_required() {
+  local prompt=$1 value
+  while :; do
+    ask value "$prompt: "
+    value=$(echo "$value" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+    [[ -n $value ]] && break
+    echo "入力してください" >&2
+  done
+  echo "$value"
+}
+
+# ASIN を聞いて、呼び出し側の変数 asin に入れる
+ask_asin() {
+  while :; do
+    ask asin "Amazon の ASIN: "
+    asin=$(printf '%s' "$asin" | tr -d ' ' | tr '[:lower:]' '[:upper:]')
+    [[ $asin =~ ^[0-9A-Z]{10}$ ]] && break
+    echo "ASIN は英数字10文字です"
+  done
 }
 
 # Kindle 版の ASIN を聞いて、呼び出し側の変数 kindle_asin に入れる（空なら空のまま）

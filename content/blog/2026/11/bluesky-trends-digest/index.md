@@ -115,3 +115,17 @@ Claude Codeに許すツールは、WebSearchとWebFetchだけです。ファイ�
 課題も残っています。情報源の発行元にはばらつきがあり、ReutersやAPがあまり使われない日もあります。また、Claude Codeのログインは約30日で切れ、毎日使っても延びないので、月に一度は手でログインし直す必要があります。
 
 前回はPiを家のインフラとして使いましたが、Claude Codeを組み合わせると、毎朝の情報収集まで任せられるようになりました。データを溜めて絞り込むのはスクリプト、調べて書くのはClaude Codeという分担にしたことで、トークンの消費を抑えながら、直近の動きをとらえた日報になっています。
+
+---
+
+<!-- textlint-disable -->
+
+{{< product asin="B081YD3VL5" />}}
+
+<!-- textlint-enable -->
+
+## 関連記事
+
+- [3年落ちのRaspberry Pi 4は家庭内サーバーとして使い物になるか](@/blog/2026/11/raspberry-pi/index.md)
+- [Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン](@/blog/2026/12/emacs-pi/index.md)
+- [ラズパイで自宅にADS-B受信局を作った](@/blog/2026/12/ads-b/index.md)

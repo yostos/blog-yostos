@@ -39,7 +39,9 @@
     lines after a blank line inside an HTML block become a code block. -#}
 {%- set dir = "books/" ~ isbn ~ "/" %}
 {%- set d = load_data(path="content/" ~ dir ~ "book.toml") %}
-{%- set cover_word = "書影" %}
+{%- set card_class = "book" %}
+{%- set cover_alt = "『" ~ d.title ~ "』の書影" %}
+{%- set rakuten_label = "楽天ブックス" %}
 {%- set meta = [d.author, d.publisher] %}
 {%- include "partials/shop_card.html" %}
 {% endcomponent book %}

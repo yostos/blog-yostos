@@ -14,7 +14,6 @@ tags = ["Tech", "Generative AI"]
 [extra]
 social_media_card = "ogp.webp"
 mermaid = true
-canonical_url = "https://zenn.dev/yostos/articles/super-magi-agent-team"
 +++
 
 This is an English translation of the original

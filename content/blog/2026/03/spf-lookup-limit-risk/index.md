@@ -13,7 +13,6 @@ tags = ["Tech", "Security"]
 [extra]
 social_media_card = "ogp.webp"
 local_image = "cover.webp"
-canonical_url = "https://zenn.dev/yostos/articles/spf-lookup-limit-risk"
 tldr = "SPFにはRFC 7208で定められたDNSルックアップ上限10回の制約がある。外部メール配信サービスの `include` は入れ子でルックアップ数が膨らみ、上限を意図せず超えるリスクがある。上限を超えるとSPFはpermerrorとなり、全メールの送信元認証が失敗する。対策は送信経路の整理とDMARCの段階的強化が推奨。"
 +++
 

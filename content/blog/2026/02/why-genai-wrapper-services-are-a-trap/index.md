@@ -11,7 +11,6 @@ date = 2026-02-17
 tags = ["Tech", "Generative AI"]
 [extra]
 social_media_card = "ogp.webp"
-canonical_url = "https://zenn.dev/yostos/articles/why-genai-wrapper-services-are-a-trap"
 mermaid = true
 +++
 

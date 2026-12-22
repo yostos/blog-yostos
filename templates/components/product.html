@@ -1,0 +1,48 @@
+{#- ============================================================
+    product.html - Product affiliate link component for Zola
+
+    Copyright (c) 2026 Toshiyuki Yoshida
+    Released under the MIT License.
+    https://opensource.org/licenses/MIT
+
+     Repository: https://github.com/yostos/blog-yostos
+
+
+    Renders a product card (image, name, maker) with affiliate links
+    to Amazon and Rakuten Ichiba. For anything other than books and
+    magazines. Uses the same styles as the book component (.book in
+    static/custom.css), without the book spine on the image.
+    The card markup is shared: templates/partials/shop_card.html
+    Design: docs/book-component-spec.md
+
+    Usage:
+      {{< product asin="B0XXXXXXXX" />}}
+
+    Parameters:
+      asin   - Amazon ASIN. Names the data folder
+               content/products/<asin>/ (required)
+      config - Implicit: the site config, for the affiliate IDs in
+               [extra.affiliate]
+
+    Data (content/products/<asin>/product.toml):
+      asin, title, maker - required
+      cover_url   - image file in the same folder, or an https:// URL
+                    (default: cover.webp). Local files must be a format
+                    resize_image can read (WebP, PNG, JPEG); AVIF is not
+      rakuten_url - Rakuten Ichiba search or item URL. No Rakuten link
+                    without it
+
+    The folder content/products/ is not rendered, so the original
+    image is never published: only the resized copy is.
+    ============================================================ -#}
+{% component product(asin: string, @config = {}) %}
+{#- Emit no blank lines: the output is parsed as Markdown, and indented
+    lines after a blank line inside an HTML block become a code block. -#}
+{%- set dir = "products/" ~ asin ~ "/" %}
+{%- set d = load_data(path="content/" ~ dir ~ "product.toml") %}
+{%- set card_class = "book book-product" %}
+{%- set cover_alt = d.title %}
+{%- set rakuten_label = "楽天市場" %}
+{%- set meta = [d.maker] %}
+{%- include "partials/shop_card.html" %}
+{% endcomponent product %}

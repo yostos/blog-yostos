@@ -187,4 +187,14 @@ Grafanaで見るPiの温度は40℃台にとどまり、性能制限は一度も
 
 ---
 
-<div class="kaerebalink-box" style="text-align:left;padding-bottom:20px;font-size:small;zoom: 1;overflow: hidden;"><div class="kaerebalink-image" style="float:left;margin:0 15px 10px 0;"><a href="https://hb.afl.rakuten.co.jp/hgc/1300574f.7d238558.13005750.4bcd8088/kaereba_main_20261123055646237666?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphysical-computing%2Ftsi-pi046-4%2F%3Frafcid%3Dwsc_i_is_c7c582dc-0853-4585-9176-66e2a26d9c5b&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fphysical-computing%2Ftsi-pi046-4%2F%3Frafcid%3Dwsc_i_is_c7c582dc-0853-4585-9176-66e2a26d9c5b" target="_blank" ><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/physical-computing/cabinet/tsi-pi046.jpg?_ex=128x128" style="border: none;" /></a></div><div class="kaerebalink-info" style="line-height:120%;zoom: 1;overflow: hidden;"><div class="kaerebalink-name" style="margin-bottom:10px;line-height:120%"><a href="https://hb.afl.rakuten.co.jp/hgc/1300574f.7d238558.13005750.4bcd8088/kaereba_main_20261123055646237666?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fphysical-computing%2Ftsi-pi046-4%2F%3Frafcid%3Dwsc_i_is_c7c582dc-0853-4585-9176-66e2a26d9c5b&m=https%3A%2F%2Fitem.rakuten.co.jp%2Fphysical-computing%2Ftsi-pi046-4%2F%3Frafcid%3Dwsc_i_is_c7c582dc-0853-4585-9176-66e2a26d9c5b" target="_blank" >Raspberry Pi4 Model B（4GB）</a><div class="kaerebalink-powered-date" style="font-size:8pt;margin-top:5px;font-family:verdana;line-height:120%">posted with <a href="https://kaereba.com" rel="nofollow" target="_blank">カエレバ</a></div></div><div class="kaerebalink-detail" style="margin-bottom:5px;"></div><div class="kaerebalink-link1" style="margin-top:10px;"><div class="shoplinkrakuten" style="display:inline;margin-right:5px;background: url('//img.yomereba.com/kl.gif') 0 -50px no-repeat;padding: 2px 0 2px 18px;white-space: nowrap;"><a href="https://hb.afl.rakuten.co.jp/hgc/1300574f.7d238558.13005750.4bcd8088/kaereba_main_20261123055646237666?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2FRaspberry%2520Pi%2F-%2Ff.1-p.1-s.1-sf.0-st.A-v.2%3Fx%3D0%26scid%3Daf_ich_link_urltxt&m=http%3A%2F%2Fm.rakuten.co.jp%2F" target="_blank" >楽天市場</a></div><div class="shoplinkamazon" style="display:inline;margin-right:5px;background: url('//img.yomereba.com/kl.gif') 0 0 no-repeat;padding: 2px 0 2px 18px;white-space: nowrap;"><a href="https://www.amazon.co.jp/gp/search?keywords=Raspberry%20Pi&__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&tag=yostosweb-22" target="_blank" >Amazon</a></div></div></div><div class="booklink-footer" style="clear: left"></div></div>
+<!-- textlint-disable -->
+
+{{< product asin="B081YD3VL5" />}}
+
+<!-- textlint-enable -->
+
+## 関連記事
+
+- [3年落ちのRaspberry PiとClaude Codeで時事トレンド日報を作る](@/blog/2026/11/bluesky-trends-digest/index.md)
+- [Raspberry Pi 4とミニディスプレイで作るハンディなEmacsマシン](@/blog/2026/12/emacs-pi/index.md)
+- [ラズパイで自宅にADS-B受信局を作った](@/blog/2026/12/ads-b/index.md)

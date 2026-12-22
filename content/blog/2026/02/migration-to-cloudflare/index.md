@@ -9,7 +9,6 @@ date = 2026-02-17
 tags = ["Tech", "Cloud"]
 [extra]
 social_media_card = "ogp.webp"
-canonical_url = "https://zenn.dev/yostos/articles/migration-to-cloudflare"
 +++
 
 <!-- textlint-disable -->
