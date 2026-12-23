@@ -95,8 +95,6 @@ dark_theme = "dark"
 lang = "ja"
 lazy_loading = true
 
-iine = true
-
 [extra.webmentions]
 enable = true
 domain = "codedchords.dev"

@@ -1,0 +1,7 @@
+id = "47715bce1036b7d0167fd0b4d3377db2bf0a6f7c39811455151ef052731a808f"
+url = "https://codedchords.dev/blog/2026/02/why-genai-wrapper-services-are-a-trap/"
+title = "生成AIラッパーサービスが罠である理由"
+description = "生成AIの導入を急ぐ企業に向けた「ラッパーサービス」が増えています。既存LLMのAPIにUIを被せただけのサービスに潜む問題点を、価格・セキュリティ・将来性の観点から検証します。"
+site_name = "Coded Chords"
+image = "cover.webp"
+fetched_at = 2026-12-23T09:07:59+09:00

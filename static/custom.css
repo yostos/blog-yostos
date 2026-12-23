@@ -339,12 +339,103 @@ pre,
   text-decoration: underline;
 }
 
-/* はてなブログカード */
-.hatenablogcard {
-  display: block;
-  margin: 1em 0;
-  max-width: 100%;
-  border: none;
+/* linkcard コンポーネント（docs/linkcard-component-spec.md）
+   枠線と背景は book コンポーネントに揃える。色は tabi の変数を使い、ライト／ダークの両方に追従する */
+.linkcard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--divider-color);
+  border-radius: 10px;
+  background-color: var(--bg-2);
+  transition: border-color 0.15s;
+}
+
+.linkcard:hover {
+  border-color: var(--primary-color);
+}
+
+.linkcard .linkcard-image {
+  flex: none;
+  width: 200px;
+  height: auto;
+  margin: 0;
+  border-radius: 4px;
+}
+
+.linkcard-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.linkcard p {
+  margin: 0;
+}
+
+.linkcard .linkcard-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.linkcard-title a {
+  color: var(--text-color-high-contrast);
+}
+
+/* タイトルのリンクをカード全体に広げる */
+.linkcard-title a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  content: "";
+}
+
+.linkcard-title a:focus-visible {
+  outline: none;
+}
+
+.linkcard-title a:focus-visible::after {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.linkcard .linkcard-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.linkcard .linkcard-site {
+  margin-top: 0.4rem;
+  color: var(--meta-color);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .linkcard {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .linkcard .linkcard-image {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkcard {
+    transition: none;
+  }
 }
 
 /* 画像と本文の横並び（darktable モジュール解説など） */

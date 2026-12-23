@@ -1,0 +1,7 @@
+id = "2c3ebe00ec269354af0403a5900f723095c9563429fce812daf2b170a0df10cc"
+url = "https://github.com/yostos/gyrotriage"
+title = "yostos/gyrotriage"
+description = "Analyze DJI drone footage motion data to score shake intensity and help you decide which clips need Gyroflow stabilization before editing."
+site_name = "GitHub"
+image = "cover.webp"
+fetched_at = 2026-12-23T09:08:03+09:00

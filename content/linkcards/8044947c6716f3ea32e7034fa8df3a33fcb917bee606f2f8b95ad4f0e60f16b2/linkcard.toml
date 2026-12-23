@@ -1,0 +1,7 @@
+id = "8044947c6716f3ea32e7034fa8df3a33fcb917bee606f2f8b95ad4f0e60f16b2"
+url = "https://github.com/yostos/img2char"
+title = "yostos/img2char"
+description = "Convert monochrome images to ASCII art using 8x8 dot pattern matching"
+site_name = "GitHub"
+image = "cover.webp"
+fetched_at = 2026-12-23T09:08:03+09:00

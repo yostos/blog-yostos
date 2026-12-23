@@ -78,7 +78,7 @@ See `docs/repository-workflow.md` for the full rules.
 | **Cover Check** | PR to main | Check `local_image` and its file for added articles (required check) |
 | **Deploy** | Push to main | Build and deploy |
 | **Bluesky Post** | Push to main (`content/**`) | Post new articles to Bluesky |
-| **Zola Check** | Monthly (15th) / Manual | Validate external links |
+| **Zola Check** | Monthly (15th) / Manual | Validate external links, including link cards |
 
 ## Development
 
@@ -110,9 +110,15 @@ npm run lint:fix
 ## Link Card
 
 Display a URL as a rich preview card using the `linkcard` component
-(`templates/components/linkcard.html`). Every URL is rendered through the
-[Hatena Blog Card](https://hatenablog-parts.com/) iframe, so no metadata
-fetching or build step is needed.
+(`templates/components/linkcard.html`).
+The title, description and image of the page are saved beforehand in
+`content/linkcards/<SHA-256 of the URL>/` (`linkcard.toml` and the image),
+which is not published on its own. Create it with
+`bash scripts/new-linkcard.sh <url>`, which fetches the page and asks you to
+confirm each value. The build fails if the URL is not registered.
+For an article on this site, an `@/` path such as
+`@/blog/2026/03/gyrotriage/index.md` also works.
+See `docs/linkcard-component-spec.md`.
 
 ```markdown
 <!-- textlint-disable -->
@@ -233,6 +239,7 @@ scripts/
   new-book.sh           # Create book data for the book component
   new-magazine.sh       # Create magazine data for the magazine component
   new-product.sh        # Create product data for the product component
+  new-linkcard.sh       # Create link data for the linkcard component
   lib/common.sh         # Functions shared by the new-*.sh scripts
   fonts/                # OGP fonts (gitignored - obtain separately, see Font Setup)
 config.toml           # Zola configuration
@@ -250,4 +257,6 @@ CLAUDE.md             # Claude Code AI assistant configuration
 ## License
 
 - **Blog content** (`content/`) — [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+  - Third-party images and text, such as those in link cards and product
+    cards, are not covered. They belong to their respective owners
 - **Everything else** — [MIT](./LICENSE)
