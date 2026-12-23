@@ -210,7 +210,7 @@ Raspberry Pi 4と7.9インチの横長ディスプレイを重ねて4cmのケー
 <!-- textlint-disable -->
 
 {{< product asin="B081YD3VL5" />}}
-
+{{< product asin="B0B4S8S2CT" />}}
 <!-- textlint-enable -->
 
 ## 関連記事

@@ -11,7 +11,8 @@
     Renders a product card (image, name, maker) with affiliate links
     to Amazon and Rakuten Ichiba. For anything other than books and
     magazines. Uses the same styles as the book component (.book in
-    static/custom.css), without the book spine on the image.
+    static/custom.css), without the book spine on the image. The image
+    is fitted into a square frame, so that all cards look the same.
     The card markup is shared: templates/partials/shop_card.html
     Design: docs/book-component-spec.md
 
@@ -42,6 +43,8 @@
 {%- set d = load_data(path="content/" ~ dir ~ "product.toml") %}
 {%- set card_class = "book book-product" %}
 {%- set cover_alt = d.title %}
+{#- Twice the displayed frame (120px). The frame itself is in custom.css -#}
+{%- set cover_box = 240 %}
 {%- set rakuten_label = "楽天市場" %}
 {%- set meta = [d.maker] %}
 {%- include "partials/shop_card.html" %}
