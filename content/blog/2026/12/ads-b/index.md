@@ -152,6 +152,8 @@ readsbの統計でも、開閉の前後の15分間（16:08〜16:23と16:32〜16:
 
 {{< product asin="B081YD3VL5" />}}
 
+{{< product asin="B07TZG3KMQ" />}}
+
 <!-- textlint-enable -->
 
 ## 関連記事

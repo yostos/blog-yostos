@@ -21,6 +21,8 @@
                       "楽天市場")
       meta          - lines under the title (author, publisher, ...)
       config        - the site config, for the affiliate IDs
+      cover_box     - optional. Fit the image into a square of this
+                      many pixels, instead of a fixed width
 
     Item data used here:
       title, asin           - required
@@ -44,8 +46,12 @@
   {%- set cover_w = 0 %}
   {%- set cover_h = 0 %}
 {%- else %}
-  {#- Twice the displayed width (96px) for high-density screens -#}
-  {%- set img = resize_image(path=dir ~ cover, width=192, op="fit_width", format="webp", quality=82) %}
+  {%- if cover_box is defined %}
+    {%- set img = resize_image(path=dir ~ cover, width=cover_box, height=cover_box, op="fit", format="webp", quality=82) %}
+  {%- else %}
+    {#- Twice the displayed width (96px) for high-density screens -#}
+    {%- set img = resize_image(path=dir ~ cover, width=192, op="fit_width", format="webp", quality=82) %}
+  {%- endif %}
   {%- set cover_src = img.url %}
   {%- set cover_w = img.width %}
   {%- set cover_h = img.height %}
