@@ -1,8 +1,8 @@
 # shellcheck shell=bash
-# common.sh - new-book.sh、new-magazine.sh、new-product.sh が共通で使う関数
+# common.sh - new-book.sh、new-magazine.sh、new-product.sh、new-linkcard.sh が共通で使う関数
 #
 # 実行はせず、各スクリプトから source する。
-# 設計: docs/book-component-spec.md
+# 設計: docs/book-component-spec.md、docs/linkcard-component-spec.md
 #
 # 呼び出し側で set -euo pipefail を有効にしておくこと。
 # 使う外部コマンド: curl, jq, cwebp, file, perl, avifdec（AVIF のとき）, sips（その他の形式のとき）
@@ -99,19 +99,26 @@ ask_kindle_asin() {
   done
 }
 
+# 変数に入ったパスから、ターミナルにドラッグしたときの引用符とバックスラッシュを外し、~ を展開する
+#   clean_path <変数名>
+clean_path() {
+  local __p=${!1}
+  __p=${__p#\"}
+  __p=${__p%\"}
+  __p=${__p#\'}
+  __p=${__p%\'}
+  __p=${__p//\\ / }
+  __p=${__p/#\~/$HOME}
+  printf -v "$1" '%s' "$__p"
+}
+
 # 表紙の URL かファイルのパスを聞いて、呼び出し側の変数 cover_src に入れる
 #   ask_cover_src <呼び名（書影・表紙）>
 ask_cover_src() {
   local word=$1
   while :; do
     ask cover_src "${word}の URL またはファイルのパス: "
-    # ターミナルにドラッグしたパスの引用符とバックスラッシュを外す
-    cover_src=${cover_src#\"}
-    cover_src=${cover_src%\"}
-    cover_src=${cover_src#\'}
-    cover_src=${cover_src%\'}
-    cover_src=${cover_src//\\ / }
-    cover_src=${cover_src/#\~/$HOME}
+    clean_path cover_src
     if [[ $cover_src =~ ^https?:// ]]; then
       break
     elif [[ -f $cover_src ]]; then

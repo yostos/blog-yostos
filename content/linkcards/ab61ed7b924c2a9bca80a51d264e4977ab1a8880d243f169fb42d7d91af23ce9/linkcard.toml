@@ -1,0 +1,7 @@
+id = "ab61ed7b924c2a9bca80a51d264e4977ab1a8880d243f169fb42d7d91af23ce9"
+url = "https://claude.com/blog/how-ai-helps-break-cost-barrier-cobol-modernization"
+title = "How AI helps break the cost barrier to COBOL modernization"
+description = "Anthropic's guide to AI-driven COBOL modernization: how Claude Code maps dependencies, documents lost logic, and cuts timelines from years to quarters."
+site_name = "Claude"
+image = "cover.webp"
+fetched_at = 2026-12-23T09:08:00+09:00

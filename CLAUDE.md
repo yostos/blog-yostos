@@ -40,6 +40,7 @@ bash scripts/generate-cover.sh   # Generate article cover image (used by article
 bash scripts/new-book.sh         # Create book data (content/books/<ISBN>/) for the book component
 bash scripts/new-magazine.sh     # Create magazine data (content/magazines/<JAN>/) for the magazine component
 bash scripts/new-product.sh      # Create product data (content/products/<ASIN>/) for the product component
+bash scripts/new-linkcard.sh <url> # Create link data (content/linkcards/<SHA-256>/) for the linkcard component; required before using a new URL
 python scripts/convert-images.py # One-off migration: rewrite ![](  ) to {{< image />}}
 ```
 

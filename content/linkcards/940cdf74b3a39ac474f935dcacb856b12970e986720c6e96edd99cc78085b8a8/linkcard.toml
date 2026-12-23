@@ -1,0 +1,7 @@
+id = "940cdf74b3a39ac474f935dcacb856b12970e986720c6e96edd99cc78085b8a8"
+url = "https://github.com/yostos/gof-go-samples"
+title = "yostos/gof-go-samples"
+description = "All 23 GoF design patterns implemented in idiomatic Go — leveraging interfaces, composition, and first-class functions instead of classical OOP"
+site_name = "GitHub"
+image = "cover.webp"
+fetched_at = 2026-12-23T09:08:03+09:00

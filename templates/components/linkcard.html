@@ -1,3 +1,61 @@
+{#- ============================================================
+    linkcard.html - Link card component for Zola
+
+    Copyright (c) 2026 Toshiyuki Yoshida
+    Released under the MIT License.
+    https://opensource.org/licenses/MIT
+
+     Repository: https://github.com/yostos/blog-yostos
+
+
+    Renders a card (image, title, description, site name) for a web
+    page. The page is not fetched at build time: its details are saved
+    in the repository beforehand with scripts/new-linkcard.sh.
+    Styles: .linkcard in static/custom.css
+    Design: docs/linkcard-component-spec.md
+
+    Usage:
+      {{< linkcard url="https://example.com/article" />}}
+      {{< linkcard url="@/blog/2026/03/gyrotriage/index.md" />}}
+
+    Parameters:
+      url - URL of the page, or the "@/" path of an article on this
+            site (required). Must be exactly the string given to
+            new-linkcard.sh: its SHA-256 names the data folder.
+            The build fails if the URL is not registered
+
+    Data (content/linkcards/<sha256>/linkcard.toml):
+      title, site_name - required
+      description      - no description line without it
+      image            - image file in the same folder. Text-only card
+                         without it
+
+    The folder content/linkcards/ is not rendered, so the saved image
+    is never published: only the resized copy is.
+    ============================================================ -#}
 {% component linkcard(url: string) %}
-<iframe class="hatenablogcard" src="https://hatenablog-parts.com/embed?url={{ url }}" width="100%" height="155" frameborder="0" scrolling="no" loading="lazy"></iframe>
+{#- Emit no blank lines: the output is parsed as Markdown, and indented
+    lines after a blank line inside an HTML block become a code block. -#}
+{%- set dir = "linkcards/" ~ get_hash(literal=url, sha_type=256, base64=false) ~ "/" %}
+{%- set d = load_data(path="content/" ~ dir ~ "linkcard.toml") %}
+{%- set internal = url is starting_with(pat="@/") %}
+{%- set href = url %}
+{%- if internal %}
+  {%- set href = get_url(path=url) %}
+{%- endif %}
+<div class="linkcard">
+{%- if d.image is defined %}
+{#- Twice the displayed size (200x105) for high-density screens. The title
+    says what the image shows, so alt is empty -#}
+{%- set img = resize_image(path=dir ~ d.image, width=400, height=210, op="fill", format="webp", quality=82) %}
+<img class="linkcard-image" src="{{ img.url }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" />
+{%- endif %}
+<div class="linkcard-body">
+<p class="linkcard-title"><a href="{{ href | escape }}"{% if not internal %} target="_blank" rel="noopener"{% endif %}>{{ d.title | escape }}</a></p>
+{%- if d.description is defined %}
+<p class="linkcard-description">{{ d.description | escape }}</p>
+{%- endif %}
+<p class="linkcard-site">{{ d.site_name | escape }}</p>
+</div>
+</div>
 {% endcomponent linkcard %}

@@ -1,0 +1,7 @@
+id = "6875e111a8c76f7f010ba4d9a534e83ad6a84e06d3b948de7bf58ad506f9f79e"
+url = "https://codedchords.dev/blog/2026/10/emacs-init-el/"
+title = "AI時代のEmacs設定術"
+description = "生成AIを日常的に使ういま、エディタにはあちこちに散らばるテキストを集めるハブの役割が求められます。私のinit.elをもとに、Emacsをテキスト作業の拠点にする設定を機能ごとに解説します。"
+site_name = "Coded Chords"
+image = "cover.webp"
+fetched_at = 2026-12-23T09:07:58+09:00

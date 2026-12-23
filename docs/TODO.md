@@ -81,7 +81,8 @@ Zolaブログを **GitHub Pages + Cloudflare CDN** でホスティングする�
 - [x] NOSTR 追加
 
 ### 6. iine（いいねボタン）
-- [x] config.toml で `iine = true` に設定
+- [x] 使わないことに決定（2026-12-23）。giscus のリアクションで代用できるため
+  - `iine = true` を `[extra.giscus]` の中に書いていたため、一度も有効になっていなかった。設定は削除済み
 
 ### 7. Remote repository integration
 - [x] `remote_repository_url` 設定

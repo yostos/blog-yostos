@@ -22,3 +22,26 @@ jobs:
 
       - name: Run zola check
         run: zola check
+
+  # zola check はコンポーネントが出力するリンクを調べないので、リンクカードの URL は別に確かめる。
+  # @/ で始まる自分の記事は、ビルド時に確かめるので対象から外す（docs/linkcard-component-spec.md）
+  linkcard-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # ファイルを直接渡すと説明文の中の URL まで調べるので、url の値だけを取り出す
+      - name: Extract linkcard URLs
+        run: |
+          python3 - <<'PY' > linkcard-urls.txt
+          import pathlib, tomllib
+          for path in sorted(pathlib.Path("content/linkcards").glob("*/linkcard.toml")):
+              url = tomllib.loads(path.read_text("utf-8"))["url"]
+              if not url.startswith("@/"):
+                  print(url)
+          PY
+
+      - name: Check linkcard URLs
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --user-agent Mozilla/5.0 linkcard-urls.txt
