@@ -136,9 +136,18 @@ skip_prefixes = [
   "https://dmprovisuals.com/",
   # botアクセスをブロック（ブラウザでは閲覧可能）
   "https://controlhub.top/",
+  "https://www.printables.com/",
+  "https://www.blender.org/",
+  "https://www.raspberrypi.com/",
+  "https://share.timescar.jp/",
+  "https://www.dsmhumboldt.com/",
   # サーバー接続問題・一時エラー（ブラウザでは200）
   "https://electrelic.com/",
   "https://www.sixfivemedia.com/",
+  # GitHub Actionsから接続できない（ブラウザでは閲覧可能）
+  "http://www.ariaguitars.com/",
+  "https://www.topre.co.jp/",
+  "https://miyazaki-ss.co.jp/",
   # Acceptヘッダーなしで415を返す（ブラウザでは200）
   "https://www.asciiart.eu/",
   # 商品削除・bot判定で404/405になりやすい（アフィリエイトリンク）
