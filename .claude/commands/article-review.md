@@ -43,23 +43,26 @@ Check the article body:
 
 Check the `## References` section and the article body:
 
-- Do NOT link to news media outlets (newspapers, TV stations, wire services, news sites,
-  news aggregators such as Yahoo!ニュース)
+- No link to an individual news story from a news media outlet (newspapers, TV stations, wire
+  services, news sites, news aggregators such as Yahoo!ニュース) anywhere in the article,
+  including the body. No news media outlet is listed in References
 - References must cite primary sources: government agencies, municipalities, companies,
   official statistics, and academic sources
 - If a news media link is found, report it and propose removal or replacement with the
   primary source
-- Listing a news media outlet in References requires the user's explicit approval.
-  Never add one on your own judgment; ask first
 
 ## 5. Asset Verification
 
-- OGP image file (social_media_card) exists
-- Cover image file (local_image) exists if specified
+- OGP image file (social_media_card): a missing file is not an issue, because
+  `/article-publish` generates it after this review
+- Cover image: a new article must set local_image and the file must exist (`cover-check`
+  fails the PR otherwise). For an existing article, check the file only if local_image is set
 
 ## Report
 
-After all checks, summarize results:
+After all checks:
 
 - No issues: report "Review complete, no issues found"
-- Issues found: list all problems and propose fixes
+- Issues found: present them one at a time, most serious first. For each, describe the problem
+  and the proposed fix, ask with AskUserQuestion whether to apply it, and settle it before
+  presenting the next. Do not list all problems at once

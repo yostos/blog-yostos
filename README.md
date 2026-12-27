@@ -88,6 +88,9 @@ See `docs/repository-workflow.md` for the full rules.
 - [Node.js](https://nodejs.org/) 20+
 
 ```bash
+# Fetch the theme (required after clone)
+git submodule update --init --recursive
+
 # Install dependencies
 npm install
 
@@ -244,6 +247,7 @@ scripts/
   fonts/                # OGP fonts (gitignored - obtain separately, see Font Setup)
 config.toml           # Zola configuration
 CLAUDE.md             # Claude Code AI assistant configuration
+.claude/              # Claude Code commands, skills and hooks
 ```
 
 ## Author

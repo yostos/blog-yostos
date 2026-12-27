@@ -4,7 +4,8 @@ description: Publish an article. Run review, regenerate OGP, check links, commit
 
 # Article Publish
 
-Execute the full publish workflow automatically.
+Execute the full publish workflow automatically. The user running this command is the approval
+to merge this article's PR; do not ask again before merging.
 Prerequisite: the user has already confirmed the article via `zola serve` preview.
 
 `main` is protected: publishing means squash-merging a pull request.
@@ -24,7 +25,8 @@ Execute in order. Stop and report if any step fails.
 ### 1. Run /article-review
 
 Execute the full article quality review.
-If issues are found, stop and fix them before continuing.
+If issues are found, report them the way that command describes. Fix only what the author
+approves, then continue.
 
 ### 2. Regenerate OGP Image
 
@@ -45,7 +47,7 @@ fi
 
 ### 3. Link Check
 
-Check only the target article's links with `lychee` (do NOT run site-wide `zola check`, it scans ~350 articles and is too slow):
+Check only the target article's links with `lychee`. Do not run site-wide `zola check`: it checks the external links of every article and is too slow.
 
 ```bash
 lychee -s https -s http --exclude 'gnu\.org' -u "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36" content/blog/YYYY/MM/slug/index.md
@@ -93,7 +95,8 @@ Notify search engines of the new article URL via IndexNow.
 - Determine the article URL by converting the content path directly:
   - `content/blog/YYYY/MM/slug/index.md` → `https://codedchords.dev/blog/YYYY/MM/slug/`
   - Example: `content/blog/2026/03/cloudflare-free-security/index.md` → `https://codedchords.dev/blog/2026/03/cloudflare-free-security/`
-  - IMPORTANT: The date path (YYYY/MM) must be included. Do NOT omit it.
+  - Keep the date path (YYYY/MM). Without it the URL does not exist, and `indexnow.sh`
+    waits for a page that never returns 200
 - Run `./scripts/indexnow.sh <article-url>`
 - The script will wait for the URL to return HTTP 200 (deploy completion) before submitting
 - Report the IndexNow result to the user

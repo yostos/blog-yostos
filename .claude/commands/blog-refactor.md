@@ -1,5 +1,5 @@
 ---
-description: Guide for safely refactoring blog config and templates. Analyze, branch, apply changes, verify, review, and commit.
+description: Guide for safely refactoring blog config and templates. Analyze, branch, apply changes, review (including build verification), and commit.
 ---
 
 # Blog Config Refactoring
@@ -20,19 +20,16 @@ Safely refactor blog configuration, templates, or infrastructure step by step.
 
 ### 3. Apply Changes
 
-- Apply changes one at a time
-- Confirm each change with the user before proceeding
+- Show the whole plan once, then apply it on the branch. Edits there are reversible, so they
+  need no confirmation one by one
+- Ask before deleting content, changing published URLs, or changing deploy settings
+  (`wrangler.toml`, `deploy.yml`), because these affect the public site
 
-### 4. Build Verification
+### 4. Run /blog-review
 
-- Run `zola check`
-- Run `zola build`
+Execute the blog code review on the changes. It includes the build verification.
 
-### 5. Run /blog-review
-
-Execute the blog code review on the changes.
-
-### 6. Commit
+### 5. Commit
 
 - `git add .`
 - Use `/simple-commit:commit` skill

@@ -1,5 +1,5 @@
 ---
-description: Release blog config/feature changes. Changelog, branch, commit, push, PR, merge, and tag with semver.
+description: Release blog config/feature changes. Changelog, branch, commit, push, PR, merge after approval, and tag with semver.
 ---
 
 # Blog Release
@@ -54,6 +54,8 @@ Follow [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/).
 
 ### 6. Merge
 
+- Report the check results and the changes, then get the user's approval for this PR before
+  merging. Every merge to `main` triggers a deploy
 - `gh pr merge --squash --delete-branch` to merge the PR (only squash merge is allowed)
   - If the merge fails, stop here and report the cause; do not delete the branch
   - On success, gh switches to `main` and deletes the local branch
