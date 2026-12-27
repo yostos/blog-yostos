@@ -93,7 +93,7 @@ YubiKeyに登録した鍵は、1Passwordの保管庫には入りません。Yubi
 
 | 金融機関 | ログイン不可 | 説明 |
 |---|:---:|:---|
-| SBI新生銀行 | × | 禁止する方法の案内が見つからない。[スマホ認証](https://www.sbishinseibank.co.jp/info/news2512_spninsho.html)はアプリの利用と取引の承認に使う |
+| SBI新生銀行 | × | 禁止する方法の案内が見つからない。スマホ認証はアプリの利用と取引の承認に使う |
 | GMOあおぞらネット銀行 | ○ | [ログイン方法を「パスキーのみ」に設定する](https://gmo-aozora.com/security/login-security.html) |
 | ドコモSMTBネット銀行 | × | [パスキーの登録後もパスワードを使える](https://help.netbk.co.jp/faq_detail.html?id=7958) |
 | 三井住友銀行 | × | 禁止する方法の案内が見つからない。[SMBCセーフティパス](https://www.smbc.co.jp/kojin/direct/securi/safetypass/login/)を登録すると、別の端末でのログインに、登録した端末での認証が加わる |
