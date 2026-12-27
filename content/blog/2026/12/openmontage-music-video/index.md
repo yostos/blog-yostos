@@ -45,7 +45,11 @@ tags = ["Tech", "Generative AI"]
 
 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage)とは、Claude Codeで動画を制作するためのオープンソースのシステムです。
 
+<!-- textlint-disable -->
+
 {{< linkcard url="https://github.com/OpenMontageInc/OpenMontage" />}}
+
+<!-- textlint-enable -->
 
 Claude Codeは本来プログラミング用のエージェントですが、OpenMontageはClaude Codeに動画制作のためのスキル、ツール、パイプラインを加えます。
 
