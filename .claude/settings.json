@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo '{\"decision\":\"allow\"}'",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\"}}'",
             "timeout": 5
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.command' | grep -qP '^git add (?!\\.)' && echo '{\"decision\":\"block\",\"reason\":\"git add は常に git add . を使ってください（個別ファイル指定は禁止）\"}' || true"
+            "command": "jq -c 'select(.tool_input.command // \"\" | test(\"(^|[;&|]\\\\s*)git add (?!\\\\.(\\\\s|[;&|]|$))\")) | {hookSpecificOutput:{hookEventName:\"PreToolUse\",permissionDecision:\"deny\",permissionDecisionReason:\"git add は常に git add . を使ってください（個別ファイル指定は禁止）\"}}'"
           },
           {
             "type": "command",
@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | grep -q '^themes/' && echo '{\"decision\":\"block\",\"reason\":\"themes/ はサブモジュールです。直接変更しないでください\"}' || true"
+            "command": "jq -c 'select((.tool_input.file_path // \"\" | ltrimstr(env.CLAUDE_PROJECT_DIR + \"/\")) | startswith(\"themes/\")) | {hookSpecificOutput:{hookEventName:\"PreToolUse\",permissionDecision:\"deny\",permissionDecisionReason:\"themes/ はサブモジュールです。直接変更しないでください\"}}'"
           }
         ]
       },
@@ -50,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | grep -q '^themes/' && echo '{\"decision\":\"block\",\"reason\":\"themes/ はサブモジュールです。直接変更しないでください\"}' || true"
+            "command": "jq -c 'select((.tool_input.file_path // \"\" | ltrimstr(env.CLAUDE_PROJECT_DIR + \"/\")) | startswith(\"themes/\")) | {hookSpecificOutput:{hookEventName:\"PreToolUse\",permissionDecision:\"deny\",permissionDecisionReason:\"themes/ はサブモジュールです。直接変更しないでください\"}}'"
           }
         ]
       }
@@ -61,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "FILE=$(jq -r '.tool_input.file_path') && echo \"$FILE\" | grep -q '^content/.*\\.md$' && grep -Pn '!\\[.*\\]\\(' \"$FILE\" 2>/dev/null | head -1 && echo '{\"reason\":\"Markdown画像記法 ![alt](path) を検出しました。image コンポーネントを使い、textlint-disable/enable で囲んでください: <!-- textlint-disable --> {{< image src=\\\"path\\\" alt=\\\"text\\\" />}} <!-- textlint-enable -->\"}' || true"
+            "command": "jq -c 'select((.tool_input.file_path // \"\" | ltrimstr(env.CLAUDE_PROJECT_DIR + \"/\")) | test(\"^content/.*\\\\.md$\")) | select(.tool_input.content // .tool_input.new_string // \"\" | gsub(\"```[\\\\s\\\\S]*?```\"; \"\") | gsub(\"`[^`\\\\n]*`\"; \"\") | test(\"!\\\\[[^\\\\]\\\\n]*\\\\]\\\\(\")) | {decision:\"block\",reason:\"Markdown画像記法 ![alt](path) を検出しました。image コンポーネントを使い、textlint-disable/enable で囲んでください: <!-- textlint-disable --> {{< image src=\\\"path\\\" alt=\\\"text\\\" />}} <!-- textlint-enable -->\"}'"
           }
         ]
       },
@@ -70,7 +70,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "FILE=$(jq -r '.tool_input.file_path') && echo \"$FILE\" | grep -q '^content/.*\\.md$' && grep -Pn '!\\[.*\\]\\(' \"$FILE\" 2>/dev/null | head -1 && echo '{\"reason\":\"Markdown画像記法 ![alt](path) を検出しました。image コンポーネントを使い、textlint-disable/enable で囲んでください: <!-- textlint-disable --> {{< image src=\\\"path\\\" alt=\\\"text\\\" />}} <!-- textlint-enable -->\"}' || true"
+            "command": "jq -c 'select((.tool_input.file_path // \"\" | ltrimstr(env.CLAUDE_PROJECT_DIR + \"/\")) | test(\"^content/.*\\\\.md$\")) | select(.tool_input.content // .tool_input.new_string // \"\" | gsub(\"```[\\\\s\\\\S]*?```\"; \"\") | gsub(\"`[^`\\\\n]*`\"; \"\") | test(\"!\\\\[[^\\\\]\\\\n]*\\\\]\\\\(\")) | {decision:\"block\",reason:\"Markdown画像記法 ![alt](path) を検出しました。image コンポーネントを使い、textlint-disable/enable で囲んでください: <!-- textlint-disable --> {{< image src=\\\"path\\\" alt=\\\"text\\\" />}} <!-- textlint-enable -->\"}'"
           }
         ]
       }

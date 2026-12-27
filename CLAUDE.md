@@ -1,15 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Project Overview
-
-<!-- jrnl-project: blog-yostos -->
-
-- **Project Name**: blog-yostos
-- **Description**: A blog powered by Zola static site generator.
-  Migration project from Next.js/MDX blog.
-
 ## Git Operations
 
 - **Workflow**: GitHub Flow. `main` is protected; every change, including typo fixes,
@@ -24,70 +14,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Commit**: Use `/simple-commit:commit` skill (auto-generates Conventional Commits format)
 - Local rules: See `.claude/simple-commit.local.md`
 
-## Commands
+## Articles
 
-```bash
-zola serve                       # Dev server (http://127.0.0.1:1111)
-zola build                       # Build to public/
-npm run ogp                      # Generate OGP images
-npm run ogp:dry-run              # Preview OGP generation
-npm run search                   # Build pagefind search index
-npm run search:dry-run           # Preview pagefind index
-npm run lint                     # textlint (content/**/*.md)
-npm run lint:fix                 # textlint auto-fix
-bash scripts/indexnow.sh <url>   # Notify IndexNow of a new article URL
-bash scripts/generate-cover.sh   # Generate article cover image (used by article-cover skill)
-bash scripts/new-book.sh         # Create book data (content/books/<ISBN>/) for the book component
-bash scripts/new-magazine.sh     # Create magazine data (content/magazines/<JAN>/) for the magazine component
-bash scripts/new-product.sh      # Create product data (content/products/<ASIN>/) for the product component
-bash scripts/new-linkcard.sh <url> # Create link data (content/linkcards/<SHA-256>/) for the linkcard component; required before using a new URL
-python scripts/convert-images.py # One-off migration: rewrite ![](  ) to {{< image />}}
-```
+When writing or editing an article, use the `article-format` skill. It has the frontmatter template,
+image formats, and the syntax for the table of contents, quotations, references, and book, magazine,
+product and link cards.
 
-## Directory Structure
+### Description Field
 
-```
-content/          # Blog articles (Markdown + assets)
-templates/        # Zola template overrides (components, partials)
-themes/tabi/      # tabi theme (git submodule — run `git submodule update --init --recursive` after clone)
-scripts/          # OGP generation, image conversion, IndexNow
-tools/            # Additional tooling and docs
-static/           # Static assets served at site root
-docs/             # Project documentation (repository workflow, tag rules, architecture decisions)
-```
+- It is a lead that makes readers want to open the article, not a summary. State the situation
+  and the question; do not give away the conclusion. If a reader could skip the article after
+  reading it, rewrite it
+- The author writes the description. You may draft it once in a first draft, but do not
+  shorten, rephrase or rewrite it afterwards unless asked, including when asked to revise the body
+- "リード文" means the first paragraph of the body, not the description. If it is unclear
+  which one is meant, ask
 
-## Hosting
+### Tags, OGP and Cover Images
 
-- Cloudflare Workers (`wrangler.toml`), domain: `codedchords.dev`
-- Deploy: merging a PR updates `main`, which triggers GitHub Actions → zola build → Cloudflare Workers
-
-## Table of Contents
-
-To add a collapsible table of contents:
-
-```markdown
-<details>
-<summary>Table of Contents</summary>
-
-<!-- toc -->
-
-</details>
-```
-
-## Code Block Syntax
-
-To display a filename on a code block, use the `name=` parameter (Zola 0.20.0+):
-
-````markdown
-```bash,name=script.sh
-#!/bin/bash
-echo "Hello"
-```
-````
+- Do not write, change, reformat or suggest `[taxonomies]` tags unless explicitly asked.
+  The author sets tags after the article is finished (`/article-tag`)
+- Do not generate, delete or regenerate `ogp.webp`, and do not run `npm run ogp`.
+  `/article-publish` generates it. A missing `ogp.webp` while drafting is normal.
+  Never propose regenerating many OGP images: binary diffs bloat the repository
+- `scripts/generate-cover.sh` (used by `/article-cover`) calls a paid API. Get approval for
+  the prompt first and generate only the one approved version
 
 ## Components
 
-Zola 0.23 replaced shortcodes with Tera 2 components (see `docs/zola-0.23-migration-log.md`).
 See `docs/tabi-shortcodes.md` for component syntax details.
 
 - Inline: `{{< name key="value" />}}`
@@ -107,106 +61,6 @@ All components must be wrapped in textlint-disable/enable comments:
 The whole Markdown body is rendered by Tera. Literal `{{ }}`, `{% %}` or `{# #}` in an article
 (e.g. GitHub Actions `${{ secrets.X }}`, template examples) must be wrapped in
 `{% raw %}` ... `{% endraw %}`, even inside code blocks.
-
-For a quotation with attribution, use the site's `blockquote` component
-(`templates/components/blockquote.html`). All parameters are optional; the attribution
-renders as "— author、source", with `source` (or `author`) linked to `cite`:
-
-```markdown
-<!-- textlint-disable -->
-
-{% <blockquote cite="https://..." source="記事・文書の名前" author="発言者・発行元"> %}
-引用文（Markdown 可）
-{% </blockquote> %}
-
-<!-- textlint-enable -->
-```
-
-When the user requests a references section, place it as `## References` using the `references` component.
-**IMPORTANT**: `references` is a block component (`{% <references> %}`), NOT an inline one (`{{< />}}`):
-
-```markdown
-{% <references> %}
-
-- [サイト名](URL). 「記事タイトル」
-- [Site](URL). "Title"
-
-{% </references> %}
-```
-
-Do NOT list news media outlets (newspapers, TV, wire services, news sites) in References.
-Cite primary sources instead: government agencies, municipalities, companies, and
-official statistics. Facts sourced from news reports may still appear in the body text.
-
-## Article Frontmatter Format
-
-```toml
-+++
-title = "記事タイトル"
-description = "説明"
-date = 2026-01-23
-updated = 2026-01-25        # set on update
-aliases = ["/old/url/path"]  # redirect
-
-[taxonomies]
-tags = ["タグ1", "タグ2"]    # see docs/tag-rule.md
-
-[extra]
-social_media_card = "ogp.webp"  # OGP image (required)
-canonical_url = "https://..."   # canonical URL (optional)
-local_image = "cover.avif"      # cover image (required for new articles; checked by cover-check)
-tldr = "記事の要約テキスト"      # TL;DR box (optional)
-katex = true                    # math rendering (optional)
-+++
-```
-
-Cover image is also used within the article.
-Place the following line at the beginning of the article body, unless the author leaves it out on purpose:
-`{{< image src="cover.avif" alt="Cover" />}}`
-
-### Image Format
-
-Applies to new articles only. Existing articles keep their current files.
-
-| Content | Format | Command |
-|---|---|---|
-| Photos, AI-generated covers | AVIF (lossy) | `avifenc -q 60 -y 420 -s 6 --ignore-exif --ignore-xmp in.png out.avif` |
-| Diagrams, charts, screenshots | WebP (lossless) | `cwebp -lossless -z 9 -exact in.png -o out.webp` |
-| OGP (`social_media_card`) | WebP | generated by `npm run ogp` |
-
-Diagrams must not be encoded as AVIF: detail loss defeats their purpose, and AVIF
-lossless is 2.5-3.6x larger than WebP lossless. OGP stays WebP because most social
-media crawlers do not support AVIF.
-
-### Description Field Rules
-
-- Must end with a complete sentence (no noun-ending or particle-ending)
-- Must end with Japanese period "。"
-- Within 200 characters
-- Should be attractive as a lead text in article listings
-- Use TOML multi-line strings (`"""`) for longer descriptions
-- It is a lead that makes readers want to open the article, not a summary. State the situation
-  and the question; do not give away the conclusion. If a reader could skip the article after
-  reading it, rewrite it
-- The author writes the description. You may draft it once in a first draft, but do not
-  shorten, rephrase or rewrite it afterwards unless asked, including when asked to revise the body
-- "リード文" means the first paragraph of the body, not the description. If it is unclear
-  which one is meant, ask
-
-### Tags, OGP and Cover Images
-
-- Do not write, change, reformat or suggest `[taxonomies]` tags unless explicitly asked.
-  The author sets tags after the article is finished (`/article-tag`)
-- Do not generate, delete or regenerate `ogp.webp`, and do not run `npm run ogp`.
-  `/article-publish` generates it. A missing `ogp.webp` while drafting is normal.
-  Never propose regenerating many OGP images: binary diffs bloat the repository
-- `scripts/generate-cover.sh` (used by `/article-cover`) calls a paid API. Get approval for
-  the prompt first and generate only the one approved version. When showing an English prompt
-  for approval, add a Japanese translation
-
-## Tag Naming Conventions
-
-See `docs/tag-rule.md` for comprehensive tagging rules and guidelines.
 
 ## Writing Style
 
@@ -234,6 +88,21 @@ See `docs/tag-rule.md` for comprehensive tagging rules and guidelines.
   - For a section that tests or examines something, state the question, not the conclusion
     (「図版にAVIFを使えるか」). Sections that evaluate or score use a noun form instead
   - Do not put package names unknown to readers in headings unless the section is about them
+- **Section openings**: The first one or two sentences of every section must tell what the section
+  is about, so a reader who only skims headings and openings can follow the article. Do not open with
+  details such as materials, reasons for a choice, or when something was noticed
+  - Check by listing each heading with its first two sentences and reading only that list
+  - When text moves to another section, rewrite the opening to connect with what the reader has just
+    read. Do not paste the moved paragraphs as they are
+- **Article structure**
+  - Write to the theme the author stated. Do not include facts only because they are available
+  - Before the main story, explain only what the reader needs to follow it. Move catalogs, lists of
+    options and purchase details after the story
+  - Explain a term before or where it first appears, for readers who do not know the tool
+    (e.g. what a Claude Code "skill" is). Do not list undefined terms and explain them later
+  - Each section has one role. Do not mix what a tool is, how to install it and what was made with it
+  - If the same problem is pointed out twice, rethink the order and roles of all sections instead of
+    adjusting sentences
 - **Links**: Link sources inline on the relevant words. Do not use footnotes to present links,
   and do not repeat links to the same source; one or two places are enough
 - **Lead paragraph**: Must stand alone for a first-time reader. Do not start with
@@ -279,6 +148,11 @@ See `docs/tag-rule.md` for comprehensive tagging rules and guidelines.
   Verify only external facts, and report briefly
 - When citing the author's past articles, take the stated opinion, not a closing rhetorical question,
   which may be ironic
+- Do NOT link to individual news stories from news media outlets (newspapers, TV, wire services,
+  news sites, news aggregators) anywhere in an article, including the body, and do NOT list news
+  media outlets in References. Cite primary sources instead: government agencies, municipalities,
+  companies, and official statistics. Facts sourced from news reports may still appear in the
+  body text, without a link.
 
 ## Save Destination
 
@@ -301,10 +175,11 @@ See `docs/tag-rule.md` for comprehensive tagging rules and guidelines.
 - In interactive sessions, do not run `zola build` or `zola serve` to check your edits. The author
   builds and previews. Workflows the author starts (e.g. `/article-publish`) may build
 - When working in GitHub Actions (`@claude`), run `zola build` with a temporary output directory
-  before pushing. The `zola-build` required check runs it again on the PR
+  before pushing
 
 ## Work Logs
 
-- For infrastructure work such as Zola or theme upgrades, create a log in `docs/` before starting,
+- For every change other than articles and pages (config, templates, components, scripts, workflows,
+  Claude instructions, Zola or theme upgrades, hosting), create a log in `docs/` before starting,
   and record each step's commands, results, problems and new features as you go.
   The author uses these logs as material for articles

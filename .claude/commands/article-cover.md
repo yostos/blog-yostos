@@ -19,7 +19,8 @@ Based on the article content:
 
 - Identify the core theme and visual concepts
 - Craft a gpt-image-2.5 Flare prompt that captures the article's essence
-- Show the prompt to the user for approval before generating
+- Show the prompt to the user for approval before generating. Add a Japanese translation when
+  the prompt is in English
 
 ### 3. Generate Image
 
