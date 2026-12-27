@@ -85,23 +85,28 @@ YubiKeyをセキュリティキーとして登録すると、ブラウザがサ�
 
 2026年12月27日の時点で、各社の対応は次のとおりです。
 
-| 金融機関 | ログイン用のパスキー | パスワードだけのログインを止める方法 |
-|---|---|---|
-| 三井住友銀行 | 案内なし | [SMBCセーフティパス](https://www.smbc.co.jp/kojin/direct/securi/safetypass/login/)を登録すると、別の端末でのログインにも登録端末での認証が毎回必要 |
-| 三菱UFJ銀行 | 案内なし | [MUFGあんしんパス](https://direct.bk.mufg.jp/secure/ansnps/index.html)を登録すると、生体認証か登録したスマートフォンでの承認が必要 |
-| ドコモSMTBネット銀行 | 対応 | 未確認 |
-| 楽天銀行 | 案内なし | [ログイン制限](https://www.rakuten-bank.co.jp/security/service/login-limit.html)を設定すると、パソコンからのログインにワンタイム認証が必要 |
-| SBI新生銀行 | 案内なし | 案内なし。[スマホ認証](https://www.sbishinseibank.co.jp/info/news2512_spninsho.html)は主に取引の承認に使う |
-| SBI証券 | 対応 | [ログインパスワード無効化設定](https://faq.sbisec.co.jp/answer/6a56df63ec7a478612bfee52/)をすると、パスキーだけでログインする |
-| 楽天証券 | 対応 | [パスキーを作成](https://www.rakuten-sec.co.jp/web/info/info20260529-01.html)すると、パスワードではログインできなくなる。パスキーを一時的に停止すると、パスワードに戻せる |
+| 金融機関 | ログイン用のパスキー | セキュリティキーの案内 | パスワードだけのログインを止める方法 |
+|---|---|---|---|
+| SBI新生銀行 | 案内なし | 案内なし | 案内なし。[スマホ認証](https://www.sbishinseibank.co.jp/info/news2512_spninsho.html)はアプリの利用と取引の承認に使う |
+| GMOあおぞらネット銀行 | 対応 | [USB接続のものを使える](https://help.gmo-aozora.com/faqs/1590) | [ログイン方法を「パスキーのみ」に設定する](https://gmo-aozora.com/security/login-security.html) |
+| ドコモSMTBネット銀行 | 対応 | [認証方法の例に記載](https://www.netbk.co.jp/contents/lineup/smartauth-neo/passkey/) | 案内なし。[パスキーの登録後もパスワードを使える](https://help.netbk.co.jp/faq_detail.html?id=7958) |
+| 三井住友銀行 | 案内なし | 案内なし | [SMBCセーフティパス](https://www.smbc.co.jp/kojin/direct/securi/safetypass/login/)を登録する。別の端末でのログインにも、登録した端末での認証が必要になる |
+| 三菱UFJ銀行 | 案内なし | 案内なし | [MUFGあんしんパス](https://direct.bk.mufg.jp/secure/ansnps/index.html)を登録する。パソコンでのログインにも、登録したスマートフォンでの認証が必要になる |
+| 楽天銀行 | 案内なし | 案内なし | [ログイン制限](https://www.rakuten-bank.co.jp/security/howto/enhanced/login_limit/)を設定する。パソコンからのログインにワンタイム認証が必要になる |
+| SBI証券 | 対応 | 案内なし | [ログインパスワード無効化設定](https://faq.sbisec.co.jp/answer/6a56df63ec7a478612bfee52/)をする |
+| 野村證券 | 対応 | [FIDO2対応のものを使える](https://www.nomura.co.jp/onlineservice/help/common/auth_passkey.html) | 取引と出金には[パスキーでのログインが必須](https://www.nomura.co.jp/introduc/news/2026/20260513_1.html)。残高などの照会にはパスワードでもログインできる |
+| マネックス証券 | 対応 | [YubiKeyなどを使える](https://faq.monex.co.jp/faq/show/24137?site_domain=default) | パスキーを登録すると、パスワードは使えなくなる |
+| 楽天証券 | 対応 | [認証方法の1つとして記載](https://www.rakuten-sec.co.jp/web/security/passkey/guide/) | [パスキーを作成](https://www.rakuten-sec.co.jp/web/info/info20260529-01.html)すると、パスワードは使えなくなる |
 
-「案内なし」は、各社の公式ページでログイン用のパスキーや設定の案内が見つからなかったという意味です。
+「案内なし」は、各社の公式ページで案内が見つからなかったという意味です。
 
-銀行と証券会社では、対策の方向が異なります。三井住友銀行と三菱UFJ銀行は、登録したスマートフォンでの認証を使います。パスワードだけのログインは防げますが、鍵になるのはスマートフォンなので、YubiKeyの出番はありません。表の証券会社2社はパスキーに対応していて、パスワードでのログインも止められます。
+10社のうち6社がパスキーに対応していました。YubiKeyのようなセキュリティキーを使えると明記しているのは、GMOあおぞらネット銀行、野村證券、マネックス証券の3社です。ほかの会社では、登録できてもサポートの対象とは限りません。
 
-SBI証券と楽天証券の案内ページには、YubiKeyを使えるかどうかが書かれていません。登録できてもサポートの対象とは限らないので、2本ともログインできることを確かめてから、パスワードでのログインを止めてください。
+三井住友銀行と三菱UFJ銀行は、専用アプリを入れたスマートフォンでの認証を使います。パスワードだけのログインは防げますが、鍵になるのはスマートフォンなので、YubiKeyの出番はありません。
 
-止めた後の復旧方法も、先に調べておきます。楽天証券では、パスキーを一時的に停止すればパスワードでログインできます。SBI証券は、無効化設定をしたままパスキーを消してしまった場合、[サポート窓口に問い合わせる](https://faq.sbisec.co.jp/answer/6a56cc6419fb00c09ce97472/)よう案内しています。
+どの会社でも、YubiKeyは2本とも登録し、それぞれでログインできることを確かめてください。パスワードでのログインを止めるのは、その後です。
+
+止めた後の復旧方法も、先に調べておきます。楽天証券では、電話でパスキーを一時的に停止すると、30分間だけパスワードでログインできます。SBI証券は、無効化設定をしたままパスキーを消してしまった場合、[サポート窓口に問い合わせる](https://faq.sbisec.co.jp/answer/6a56cc6419fb00c09ce97472/)よう案内しています。こうした復旧の窓口は自分を助けてくれますが、攻撃者にも狙われます。電話番号やメールアドレスなどの登録情報も、最新の状態にしておきます。
 
 ## スマートフォンでも使う金融機関では取引パスワードを分ける
 
@@ -113,9 +118,11 @@ SBI証券と楽天証券の案内ページには、YubiKeyを使えるかどう�
 - パスワードでのログインは、止められるなら止める
 - 取引パスワードは1Passwordから消し、YubiKeyのStatic Passwordに入れる
 
+ただし、パスキーでログインすると取引パスワードを省ける金融機関では、この分け方に意味がありません。1Passwordにパスキーを残せば、取引まで進めてしまうからです。
+
 Static Passwordは、YubiKeyにタッチすると、登録しておいた文字列をキーボードのように入力する機能です。この分け方なら、1Passwordの保管庫を開かれて残高を見られても、取引パスワードまでは渡りません。
 
-ただし、Static Passwordはパスキーの代わりにはなりません。[以前の記事](@/blog/2026/12/1password-passphrase/index.md)で書いたとおり、入力されるのは毎回同じ文字列で、YubiKeyを持っている証明にはならないからです。一度漏れれば、YubiKeyがなくても使えます。偽サイトでタッチしても、そのまま入力されてしまいます。YubiKeyを拾った人がタッチした場合も、PINなしで文字列が出てきます。
+もう1つ、Static Passwordはパスキーの代わりにはなりません。[以前の記事](@/blog/2026/12/1password-passphrase/index.md)で書いたとおり、入力されるのは毎回同じ文字列で、YubiKeyを持っている証明にはならないからです。一度漏れれば、YubiKeyがなくても使えます。偽サイトでタッチしても、そのまま入力されてしまいます。YubiKeyを拾った人がタッチした場合も、PINなしで文字列が出てきます。
 
 Yubicoも、[ほかに方法がない古いシステム以外では、Static Passwordを勧めていません](https://docs.yubico.com/yesdk/users-manual/application-otp/static-password.html)。ここでの役割は、取引パスワードを1Passwordとは別の場所に置くことだけです。偽サイトへの対策は、ログインのパスキーに任せます。
 
