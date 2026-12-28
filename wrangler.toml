@@ -1,6 +1,7 @@
 name = "coded-chords"
 main = "src/index.js"
 compatibility_date = "2026-02-17"
+workers_dev = false # codedchords.dev と同じ内容が workers.dev でも公開されるのを防ぐ
 
 [assets]
 directory = "./public"
