@@ -7,23 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-28
+
+The archive is now a list of years and months that leads to a page for
+each month. The year and month pages, which Google had indexed while
+they were empty, now have content.
+
 ### Added
+- Templates for the archive (`archive-index.html`), year (`year.html`)
+  and month (`month.html`) pages. Year pages list their months, and month
+  pages list their articles; both were empty before
+- `book`, `magazine` and `product` components for affiliate cards, with
+  `scripts/new-book.sh`, `scripts/new-magazine.sh` and
+  `scripts/new-product.sh`
 - Featured Posts cards with covers on the home page, listed in
   `featured_articles` of `content/_index.md`
 - "Latest Posts" heading above the post list on the home page
 - Structured data (JSON-LD): `WebSite` and `Person` on the home page,
   `BlogPosting` on articles
+- Self-referencing canonical URL on every page
+- PR checks for the site build, OGP images and article covers
 
 ### Changed
+- `/archive/` lists years and months with article counts instead of
+  every article
+- Month pages are titled like "December 2026"
+- Link cards are rendered from data saved in the repository instead of
+  the Hatena Blog Card iframe; an unregistered URL fails the build
+- Publish through pull requests with required checks (GitHub Flow)
 - Update tabi theme to `042d443` (v5.0.0 + 32 commits)
 - Lazy-load the images of Latest Posts on the home page
+- Update `wrangler-action` to v4
+
+### Removed
+- `/music/` page, which nothing linked to
+- Paginated pages (`/blog/page/N/`) from the sitemap
+- Profile image from the home page
+- husky and lint-staged; the checks run on pull requests
 
 ### Fixed
+- Eight broken links between articles
 - `og:type` of the home page is now `website` instead of `article`
 - `og:locale` is now `ja_JP` instead of `en_GB`
 - Heading structure of the home page: one `h1` with the site name,
   the braille logo is no longer a heading, and post titles are `h3`
 - Serve the 404 page for missing URLs instead of an empty response
+- Draft articles are no longer posted to Bluesky
 
 ## [2.0.0] - 2026-09-29
 
@@ -194,7 +223,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update styling and fix navigation menu
 - rename zola.toml to config.toml
 
-[Unreleased]: https://github.com/yostos/blog-yostos/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/yostos/blog-yostos/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/yostos/blog-yostos/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/yostos/blog-yostos/compare/v1.2.2...v2.0.0
 [1.2.2]: https://github.com/yostos/blog-yostos/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/yostos/blog-yostos/compare/v1.2.0...v1.2.1

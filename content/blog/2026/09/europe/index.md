@@ -17,7 +17,7 @@ local_image = "cover.avif"
 
 <!-- textlint-enable -->
 
-6月に[YAMAHA SG-175](@blog/2026/06/yamaha-sg-175/)を購入しましたが、YAMAHA SG-175と言えばサンタナです。
+6月に[YAMAHA SG-175](@/blog/2026/06/yamaha-sg-175/index.md)を購入しましたが、YAMAHA SG-175と言えばサンタナです。
 1974年の日本公演では、福岡公演でSG-175を使った記録が残っています。その後、彼はSG-175を「軽すぎる」と評してより長いサスティーンを求め、ヤマハに改良を依頼します。そうして生まれたのがカスタムのブッダSGです。
 
 折角SG-175が手元にあるので、ブッダSGで演奏されたという名曲"Europa (Earth's Cry Heaven's Smile)"を弾いてみました。

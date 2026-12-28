@@ -1,0 +1,14 @@
+{#- 年のセクション `year_section` の月別ページへのリンクと記事数を、新しい月から並べる。
+    year.html と archive-index.html で使う。 -#}
+<ul class="listing month-list">
+    {%- for month_path in year_section.subsections | sort | reverse %}
+    {%- set month = get_section(path=month_path) -%}
+    {%- if month.pages | length > 0 %}
+    <li class="listing-item">
+        {#- 件数の位置がそろうよう、タイトル（December 2026）ではなく URL の年月（2026/12）を出す。 #}
+        <a href="{{ month.permalink }}">{{ month.components[1:3] | join(sep="/") }}</a>
+        <div class="post-time"><span class="date">{{ month.pages | length }}件</span></div>
+    </li>
+    {%- endif -%}
+    {%- endfor %}
+</ul>

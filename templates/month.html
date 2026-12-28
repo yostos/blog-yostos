@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{#- 月別ページ（content/blog/<年>/<月>/_index.md）用。その月の記事を新しい順に並べる。 -#}
+{% block main_content %}
+<main>
+
+{{< page_header title={section.title} />}}
+
+{%- set date_locale = language_strings["date_locale"] | default(value="en_GB") %}
+<div class="archive">
+    <ul class="listing">
+        {%- for post in section.pages | sort(attribute="date") | reverse %}
+        <li class="listing-item">
+            <div class="post-time">
+                <span class="date">{{ post.date | date(format=config.extra.archive_date_format | default(value="dd MMM"), locale=date_locale) }}</span>
+            </div>
+            <a href="{{ post.permalink }}" title="{{ post.title }}">{{ post.title | markdown(inline=true) | safe }}</a>
+        </li>
+        {%- endfor %}
+    </ul>
+</div>
+
+</main>
+{% endblock main_content %}

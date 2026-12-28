@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{#- /archive/ 用。年別ページと月別ページへのリンクを、新しい年から並べる。
+    対象のセクションは `extra.section_path` で指定する。 -#}
+{% block main_content %}
+<main>
+
+{{< page_header title={section.title} />}}
+
+<div class="archive">
+    <ul class="list-with-title">
+        {%- set blog_section = get_section(path=section.extra.section_path ~ "_index.md") -%}
+        {%- for year_path in blog_section.subsections | sort | reverse %}
+        {%- set year_section = get_section(path=year_path) %}
+        <li>
+            <h2 class="listing-title"><a href="{{ year_section.permalink }}">{{ year_section.title }}</a></h2>
+            {% include "partials/month_list.html" %}
+        </li>
+        {%- endfor %}
+    </ul>
+</div>
+
+</main>
+{% endblock main_content %}
