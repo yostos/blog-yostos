@@ -1,5 +1,6 @@
 +++
-title = "2025/04"
+title = "April 2025"
 sort_by = "date"
 transparent = true
+template = "month.html"
 +++

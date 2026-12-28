@@ -26,7 +26,7 @@ Led Zeppelinの「Kashmir」を宅録で演奏してみました。1975年のア
 <!-- textlint-enable -->
 
 
-ギターはメインとサブの2本とも[YAMAHA REVSTAR](@blog/2025/07/yamaha-revstar-rsp20/)で弾いています。ヴォーカルは[Synthesizer V](@blog/2025/04/synthesizer-v-studio-2-pro/)に歌わせ、ほかのパートはLogic Proの音源で打ち込みました。
+ギターはメインとサブの2本とも[YAMAHA REVSTAR](@/blog/2025/07/yamaha-revstar-rsp20/index.md)で弾いています。ヴォーカルは[Synthesizer V](@/blog/2025/04/synthesizer-v-studio-2-pro/index.md)に歌わせ、ほかのパートはLogic Proの音源で打ち込みました。
 
 指の運びはそれほど難しくありません。ただし、ジミー・ペイジと同じDADGADという変則チューニングを使います。ドラムは4拍子ですが、ギターのメインリフは3拍でひと回りします。繰り返すたびに、ドラムの小節のなかでリフの入りがずれていきます。ぼーっと弾いていると混乱しますね。
 

@@ -1,6 +1,6 @@
 +++
 title = "Archive"
-template = "archive.html"
+template = "archive-index.html"
 
 [extra]
 section_path = "blog/"

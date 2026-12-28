@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{#- 年別ページ（content/blog/<年>/_index.md）用。配下の月別ページへのリンクを並べる。 -#}
+{% block main_content %}
+<main>
+
+{{< page_header title={section.title} />}}
+
+<div class="archive">
+    {%- set year_section = section %}
+    {% include "partials/month_list.html" %}
+</div>
+
+</main>
+{% endblock main_content %}

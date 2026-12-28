@@ -1,5 +1,6 @@
 +++
-title = "2024/10"
+title = "October 2024"
 sort_by = "date"
 transparent = true
+template = "month.html"
 +++
