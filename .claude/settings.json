@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -c 'select(.tool_input.command // \"\" | test(\"(^|[;&|]\\\\s*)git add (?!\\\\.(\\\\s|[;&|]|$))\")) | {hookSpecificOutput:{hookEventName:\"PreToolUse\",permissionDecision:\"deny\",permissionDecisionReason:\"git add は常に git add . を使ってください（個別ファイル指定は禁止）\"}}'"
+            "command": "jq -c 'select(.tool_input.command // \"\" | test(\"(^|[;&|\\\\n])\\\\s*git add (?!\\\\.(\\\\s|[;&|]|$))\")) | {hookSpecificOutput:{hookEventName:\"PreToolUse\",permissionDecision:\"deny\",permissionDecisionReason:\"git add は常に git add . を使ってください（個別ファイル指定は禁止）\"}}'"
           },
           {
             "type": "command",
