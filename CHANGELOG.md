@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.0.1] - 2026-12-28
+## [2.1.0] - 2026-12-28
 
 The archive is now a list of years and months that leads to a page for
 each month. The year and month pages, which Google had indexed while
@@ -223,8 +223,8 @@ they were empty, now have content.
 - update styling and fix navigation menu
 - rename zola.toml to config.toml
 
-[Unreleased]: https://github.com/yostos/blog-yostos/compare/v2.0.1...HEAD
-[2.0.1]: https://github.com/yostos/blog-yostos/compare/v2.0.0...v2.0.1
+[Unreleased]: https://github.com/yostos/blog-yostos/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/yostos/blog-yostos/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/yostos/blog-yostos/compare/v1.2.2...v2.0.0
 [1.2.2]: https://github.com/yostos/blog-yostos/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/yostos/blog-yostos/compare/v1.2.0...v1.2.1
