@@ -16,9 +16,8 @@ social_media_card = "ogp.webp"
 mermaid = true
 +++
 
-This is an English translation of the original
-Japanese article published on Zenn:
-["Agent TeamsでMAGIシステムを討議民主制に進化させた"](https://zenn.dev/yostos/articles/super-magi-agent-team)
+This article is also available in Japanese:
+["Agent TeamsでMAGIシステムを討議民主制に進化させた"](@/blog/2026/02/super-magi-agent-team-j/index.md)
 
 <details>
 <summary>Table of Contents</summary>
